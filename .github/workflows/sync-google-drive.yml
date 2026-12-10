@@ -54,6 +54,8 @@ jobs:
         if: steps.auth.outputs.configured == 'true'
         env:
           RCLONE_GDRIVE_TOKEN: ${{ secrets.RCLONE_GDRIVE_TOKEN }}
+          RCLONE_GDRIVE_CLIENT_ID: ${{ secrets.RCLONE_GDRIVE_CLIENT_ID }}
+          RCLONE_GDRIVE_CLIENT_SECRET: ${{ secrets.RCLONE_GDRIVE_CLIENT_SECRET }}
         run: |
           curl -fsSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o /tmp/rclone.zip
           unzip -q /tmp/rclone.zip -d /tmp/rclone-extract
@@ -92,16 +94,32 @@ jobs:
               )
               sys.exit(1)
 
+          client_id = os.environ.get("RCLONE_GDRIVE_CLIENT_ID", "").strip()
+          client_secret = os.environ.get("RCLONE_GDRIVE_CLIENT_SECRET", "").strip()
+          if bool(client_id) != bool(client_secret):
+              print(
+                  "::error::RCLONE_GDRIVE_CLIENT_ID and RCLONE_GDRIVE_CLIENT_SECRET must both be set together (or both omitted).",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
           folder_id = os.environ["GDRIVE_FOLDER_ID"].strip()
-          conf = (
-              "[gdrive]\n"
-              "type = drive\n"
-              "scope = drive\n"
-              f"root_folder_id = {folder_id}\n"
-              f"token = {token}\n"
-          )
+          lines = [
+              "[gdrive]",
+              "type = drive",
+              "scope = drive",
+              f"root_folder_id = {folder_id}",
+          ]
+          if client_id and client_secret:
+              lines.append(f"client_id = {client_id}")
+              lines.append(f"client_secret = {client_secret}")
+              print("Using custom Google Cloud OAuth client_id.")
+          else:
+              print("Using rclone default Google Drive OAuth client_id.")
+          lines.append(f"token = {token}")
+
           conf_path = Path.home() / ".config" / "rclone" / "rclone.conf"
-          conf_path.write_text(conf, encoding="utf-8")
+          conf_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           conf_path.chmod(0o600)
           PY
 

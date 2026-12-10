@@ -17,4 +17,5 @@ Master repository for **Smash Bros Restaurant (مطعم سماش بروز)** at 
 ## Two-Way Google Drive Sync (24/7 Cloud)
 - **Workflow:** `.github/workflows/sync-google-drive.yml` runs automatically on every `push` to `main` (GitHub → Drive), every hour via `schedule` (Drive → GitHub), and manually via `workflow_dispatch` (`both`, `drive-to-github`, or `github-to-drive`).
 - **Required Secret:** `RCLONE_GDRIVE_TOKEN` in repository Actions secrets (targets Drive folder `18Lbmjn78RdBGnWEUsaHezxB6yXYbDEcd`).
+- **Optional OAuth Secrets (Recommended):** `RCLONE_GDRIVE_CLIENT_ID` and `RCLONE_GDRIVE_CLIENT_SECRET` (your own Google Cloud Desktop OAuth credentials to avoid rclone's shared `client_id` rate limits; must be paired with a `RCLONE_GDRIVE_TOKEN` generated using those credentials).
 - **Safety Rules:** Uses non-destructive `rclone copy --update --checksum --drive-skip-gdocs --drive-skip-shortcuts` (never `rclone sync`), skips `.env*`/`.venv`/`.git`/`.gsheet`, and enforces a `--max-size 90M` limit (plus a 95 MiB staged-file guard) when pulling from Drive to GitHub so large media assets stay safely in Google Drive.
