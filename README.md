@@ -13,3 +13,8 @@ Master repository for **Smash Bros Restaurant (مطعم سماش بروز)** at 
 ## Live Cloud Resources
 - **Master Google Sheet:** `https://docs.google.com/spreadsheets/d/1mPEyvq9VxJtvFEANPQJdE7T7bOBkcP3Y_2aESJ0f9Rs/edit`
 - **Google Drive Large Assets (>100 MB, excluded by GitHub limit):** `media/Photos-1-001/PXL_20261018_200407549.mp4` (911.6 MB), `media/Photos-1-001.zip` (~1.08 GB), `Logo/Untitled-11.pdf` (146.2 MB)
+
+## Two-Way Google Drive Sync (24/7 Cloud)
+- **Workflow:** `.github/workflows/sync-google-drive.yml` runs automatically on every `push` to `main` (GitHub → Drive), every hour via `schedule` (Drive → GitHub), and manually via `workflow_dispatch` (`both`, `drive-to-github`, or `github-to-drive`).
+- **Required Secret:** `RCLONE_GDRIVE_TOKEN` in repository Actions secrets (targets Drive folder `18Lbmjn78RdBGnWEUsaHezxB6yXYbDEcd`).
+- **Safety Rules:** Uses non-destructive `rclone copy --update --checksum --drive-skip-gdocs --drive-skip-shortcuts` (never `rclone sync`), skips `.env*`/`.venv`/`.git`/`.gsheet`, and enforces a `--max-size 90M` limit (plus a 95 MiB staged-file guard) when pulling from Drive to GitHub so large media assets stay safely in Google Drive.

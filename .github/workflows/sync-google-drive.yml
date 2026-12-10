@@ -1,0 +1,164 @@
+name: Sync Google Drive <-> GitHub
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      direction:
+        description: Sync direction
+        required: true
+        default: both
+        type: choice
+        options:
+          - both
+          - drive-to-github
+          - github-to-drive
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gdrive-two-way-sync
+  cancel-in-progress: false
+
+env:
+  GDRIVE_FOLDER_ID: '18Lbmjn78RdBGnWEUsaHezxB6yXYbDEcd'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check RCLONE_GDRIVE_TOKEN secret
+        id: auth
+        env:
+          RCLONE_GDRIVE_TOKEN: ${{ secrets.RCLONE_GDRIVE_TOKEN }}
+        run: |
+          if [ -z "${RCLONE_GDRIVE_TOKEN}" ]; then
+            echo "::notice::RCLONE_GDRIVE_TOKEN secret is not configured yet. Skipping Google Drive sync."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.auth.outputs.configured == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install rclone and configure Google Drive
+        if: steps.auth.outputs.configured == 'true'
+        env:
+          RCLONE_GDRIVE_TOKEN: ${{ secrets.RCLONE_GDRIVE_TOKEN }}
+        run: |
+          curl -fsSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o /tmp/rclone.zip
+          unzip -q /tmp/rclone.zip -d /tmp/rclone-extract
+          sudo install -m 0755 /tmp/rclone-extract/rclone-*/rclone /usr/local/bin/rclone
+          rm -rf /tmp/rclone.zip /tmp/rclone-extract
+
+          mkdir -p "$HOME/.config/rclone"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          token = os.environ["RCLONE_GDRIVE_TOKEN"].strip()
+          folder_id = os.environ["GDRIVE_FOLDER_ID"].strip()
+          conf = (
+              "[gdrive]\n"
+              "type = drive\n"
+              "scope = drive\n"
+              f"root_folder_id = {folder_id}\n"
+              f"token = {token}\n"
+          )
+          conf_path = Path.home() / ".config" / "rclone" / "rclone.conf"
+          conf_path.write_text(conf, encoding="utf-8")
+          conf_path.chmod(0o600)
+          PY
+
+      - name: Restore Git commit timestamps
+        if: steps.auth.outputs.configured == 'true'
+        run: python3 .github/scripts/restore_git_mtime.py
+
+      - name: Pull updates from Google Drive to GitHub
+        if: |
+          steps.auth.outputs.configured == 'true' &&
+          (
+            github.event_name == 'schedule' ||
+            (github.event_name == 'workflow_dispatch' && (inputs.direction == 'drive-to-github' || inputs.direction == 'both'))
+          )
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.autocrlf input
+          git config core.quotepath false
+
+          rclone copy gdrive: . \
+            --update \
+            --checksum \
+            --max-size 90M \
+            --drive-skip-gdocs \
+            --drive-skip-shortcuts \
+            --filter-from .github/rclone-pull-filters.txt \
+            --stats-one-line \
+            -v
+
+          git add -A
+
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          MAX_BYTES = 99_614_720  # 95 MiB safety guard below GitHub's 100 MiB hard limit
+          staged = subprocess.check_output(
+              ["git", "-c", "core.quotepath=false", "diff", "--cached", "--name-only", "-z"],
+          ).split(b"\0")
+
+          for raw in staged:
+              if not raw:
+                  continue
+              rel = raw.decode("utf-8")
+              p = Path(rel)
+              name = p.name
+              is_env = name == ".env" or name.startswith(".env.")
+              too_big = p.is_file() and p.stat().st_size >= MAX_BYTES
+              if is_env or too_big:
+                  print(f"Skipping disallowed file from Drive pull: {rel}")
+                  subprocess.run(["git", "reset", "HEAD", "--", rel], check=True)
+                  if p.is_file():
+                      p.unlink()
+          PY
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(sync): pull updates from Google Drive"
+            git pull --rebase origin main
+            git push origin main
+            python3 .github/scripts/restore_git_mtime.py
+          else
+            echo "No new or updated files from Google Drive."
+          fi
+
+      - name: Push updates from GitHub to Google Drive
+        if: |
+          steps.auth.outputs.configured == 'true' &&
+          (
+            (github.event_name == 'push' && github.actor != 'github-actions[bot]') ||
+            (github.event_name == 'workflow_dispatch' && (inputs.direction == 'github-to-drive' || inputs.direction == 'both'))
+          )
+        run: |
+          rclone copy . gdrive: \
+            --update \
+            --checksum \
+            --drive-skip-gdocs \
+            --drive-skip-shortcuts \
+            --filter-from .github/rclone-push-filters.txt \
+            --stats-one-line \
+            -v
+
+      - name: Clean up rclone config
+        if: always()
+        run: rm -f "$HOME/.config/rclone/rclone.conf"
