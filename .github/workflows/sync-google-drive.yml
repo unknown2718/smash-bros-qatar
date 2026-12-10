@@ -73,9 +73,9 @@ jobs:
               candidate = compact[compact.find("{") : compact.rfind("}") + 1]
           else:
               candidate = compact.replace("--->", "").replace("<---", "").strip()
-              if candidate.startswith('"') and candidate.endswith("}"):
+              if not candidate.startswith("{"):
                   candidate = "{" + candidate
-              elif candidate.startswith("{") and not candidate.endswith("}"):
+              if not candidate.endswith("}"):
                   candidate = candidate + "}"
 
           try:
