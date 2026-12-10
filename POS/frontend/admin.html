@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smash Bros POS — Manager Admin & Shift Close</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SB</div>
+      <div>
+        <div class="brand-title">MANAGER ADMIN • Z-REPORT & TAX LEDGER</div>
+        <div class="brand-sub">CR: 255458 • Tax Card: 5009339524 • Doha, Qatar</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-primary" href="/">Back to Cashier POS</a>
+      <a class="btn btn-cyan" href="/owner" target="_blank">Owner Mobile View</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Auth Gate -->
+    <div class="panel-box" id="authBox">
+      <h2>Manager Sign-In</h2>
+      <div style="display:flex;gap:10px;max-width:380px;">
+        <input class="field" id="mgrPin" type="password" placeholder="Manager PIN (default 9999)" />
+        <button class="btn btn-primary" id="btnUnlock">Unlock</button>
+      </div>
+    </div>
+
+    <div id="adminBody" style="display:none;">
+      <!-- Shift Close / Z-Report -->
+      <div class="panel-box">
+        <h2>1. Current Shift Close (Z-Report) & Daily Variance Audit</h2>
+        <div id="shiftSummary" style="margin-bottom:12px;color:var(--muted);">Loading shift...</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input class="field" id="countedCash" type="number" step="0.5" placeholder="Counted Cash in Drawer (QAR)" style="max-width:260px;" />
+          <button class="btn btn-danger" id="btnCloseShift">Close Shift & Print Z-Report</button>
+          <button class="btn btn-ok" id="btnRunAudit">Export Daily CSV & Run Food Cost Audit</button>
+          <button class="btn btn-cyan" id="btnBackup">Backup Database Now</button>
+        </div>
+        <pre id="auditOutput" style="margin-top:12px;background:#0d0f12;padding:10px;border-radius:8px;display:none;overflow:auto;font-size:12px;"></pre>
+      </div>
+
+      <!-- Qatar Dhareeba Tax Ledger -->
+      <div class="panel-box">
+        <h2>2. Qatar Tax & Dhareeba Monthly Summary (CR 255458 | Tax Card 5009339524)</h2>
+        <p style="color:var(--muted);font-size:13px;margin-top:0;">
+          Receipt VAT is 0%. Use these audited numbers for your Google Master Sheet <b>Tax & Dhareeba Summary</b> tab (10% Corporate Tax applies on annual Net Profit).
+        </p>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+          <input class="field" id="taxMonth" type="month" style="max-width:200px;" />
+          <button class="btn btn-primary" id="btnLoadTax">Generate & Export Monthly CSV</button>
+        </div>
+        <div class="grid-cards" id="taxCards"></div>
+      </div>
+
+      <!-- Menu Price & 86 Toggle -->
+      <div class="panel-box">
+        <h2>3. Live Menu Prices & 86 (Out of Stock) Control</h2>
+        <table>
+          <thead><tr><th>SKU</th><th>Item</th><th>In-Store (QAR)</th><th>Delivery (QAR)</th><th>Status</th><th>Save</th></tr></thead>
+          <tbody id="menuTable"></tbody>
+        </table>
+      </div>
+
+      <!-- Printer & Settings -->
+      <div class="panel-box">
+        <h2>4. Printer & Hardware Settings</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+          <div>
+            <label style="font-size:12px;color:var(--muted);">Printer Mode</label>
+            <select class="field" id="cfgMode">
+              <option value="preview_mode">preview_mode (Save HTML/TXT)</option>
+              <option value="windows_raw">windows_raw (Windows Thermal Printer)</option>
+              <option value="network_escpos">network_escpos (LAN IP:9100)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted);">Windows Printer Name (from Hardware Check)</label>
+            <input class="field" id="cfgPrinter" placeholder="e.g. POS-80" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted);">VAT Rate (0.00 = 0%)</label>
+            <input class="field" id="cfgTax" type="number" step="0.01" />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btnSaveCfg" style="margin-top:12px;">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let mgrPin = "";
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, { headers: { "Content-Type": "application/json" }, ...opts });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || "Error");
+      return data;
+    }
+
+    $("btnUnlock").onclick = async () => {
+      const pin = $("mgrPin").value.trim();
+      try {
+        const res = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ pin }) });
+        if (res.user.role !== "manager") throw new Error("Manager PIN required");
+        mgrPin = pin;
+        $("authBox").style.display = "none";
+        $("adminBody").style.display = "block";
+        $("taxMonth").value = new Date().toISOString().slice(0, 7);
+        loadAll();
+      } catch (e) { alert(e.message); }
+    };
+
+    async function loadAll() {
+      const [sh, menu, cfg] = await Promise.all([
+        api("/api/shifts/current"),
+        api("/api/menu?include_inactive=true"),
+        api("/api/settings"),
+      ]);
+      if (sh.shift) {
+        $("shiftSummary").innerHTML = `Open Shift <b>#${sh.shift.id}</b> • Opened by ${sh.shift.opened_by} at ${sh.shift.opened_at} • Opening Cash: <b>QAR ${sh.shift.opening_cash.toFixed(2)}</b>`;
+      } else {
+        $("shiftSummary").textContent = "No active shift currently open.";
+      }
+
+      $("menuTable").innerHTML = menu.items.map((it) => `
+        <tr>
+          <td>${it.sku}</td>
+          <td>${it.name_en}</td>
+          <td><input class="field" id="pin_${it.sku}" type="number" value="${it.price_instore}" style="width:90px;"></td>
+          <td><input class="field" id="pdel_${it.sku}" type="number" value="${it.price_delivery}" style="width:90px;"></td>
+          <td>
+            <select class="field" id="act_${it.sku}" style="width:115px;">
+              <option value="1" ${it.active ? "selected" : ""}>Active</option>
+              <option value="0" ${!it.active ? "selected" : ""}>86'd (Off)</option>
+            </select>
+          </td>
+          <td><button class="btn btn-ok" onclick="saveMenu('${it.sku}')">Save</button></td>
+        </tr>`).join("");
+
+      $("cfgMode").value = cfg.printer_mode || "preview_mode";
+      $("cfgPrinter").value = cfg.receipt_printer_name || "";
+      $("cfgTax").value = cfg.tax_rate ?? 0.0;
+      loadTax();
+    }
+
+    window.saveMenu = async (sku) => {
+      try {
+        await api(`/api/menu/${sku}`, {
+          method: "PATCH",
+          body: JSON.stringify({
+            manager_pin: mgrPin,
+            price_instore: parseFloat($(`pin_${sku}`).value),
+            price_delivery: parseFloat($(`pdel_${sku}`).value),
+            active: parseInt($(`act_${sku}`).value, 10),
+          }),
+        });
+        alert(`Updated ${sku}`);
+      } catch (e) { alert(e.message); }
+    };
+
+    $("btnCloseShift").onclick = async () => {
+      const cash = parseFloat($("countedCash").value);
+      if (isNaN(cash)) return alert("Enter counted cash in drawer");
+      if (!confirm("Close active shift and print Z-Report?")) return;
+      try {
+        const res = await api("/api/shifts/close", {
+          method: "POST",
+          body: JSON.stringify({ manager_pin: mgrPin, counted_cash: cash }),
+        });
+        alert(`Shift Closed!\nTotal Sales: QAR ${res.shift.total_sales.toFixed(2)}\nCash Variance: QAR ${res.shift.cash_variance.toFixed(2)}\nDaily CSV exported.`);
+        loadAll();
+      } catch (e) { alert(e.message); }
+    };
+
+    $("btnRunAudit").onclick = async () => {
+      try {
+        const res = await api("/api/reports/daily-audit", { method: "POST" });
+        $("auditOutput").style.display = "block";
+        $("auditOutput").textContent = JSON.stringify(res, null, 2);
+      } catch (e) { alert(e.message); }
+    };
+
+    $("btnBackup").onclick = async () => {
+      try {
+        const res = await api("/api/backup", { method: "POST", body: JSON.stringify({ manager_pin: mgrPin }) });
+        alert(`Backup saved: ${res.backup_file}`);
+      } catch (e) { alert(e.message); }
+    };
+
+    async function loadTax() {
+      const ym = $("taxMonth").value || new Date().toISOString().slice(0, 7);
+      const t = await api(`/api/reports/tax-ledger?pin=${encodeURIComponent(mgrPin)}&month=${ym}`);
+      $("taxCards").innerHTML = `
+        <div class="stat-card"><div class="stat-label">In-Store Cash</div><div class="stat-val">QAR ${t.instore_cash_qar.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">In-Store Card</div><div class="stat-val">QAR ${t.instore_card_qar.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">Delivery Gross</div><div class="stat-val">QAR ${t.delivery_gross_qar.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">Net Revenue</div><div class="stat-val" style="color:#34d399">QAR ${t.net_revenue_qar.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">22% Delivery Fees</div><div class="stat-val" style="color:#fbbf24">QAR ${t.delivery_commission_22pct_qar.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">Est. COGS</div><div class="stat-val">QAR ${t.estimated_cogs_qar.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">Gross Profit (Pre-OpEx)</div><div class="stat-val" style="color:#7dd3fc">QAR ${t.gross_profit_before_opex_qar.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">CSV Export</div><div style="font-size:12px;margin-top:8px;word-break:break-all;">${t.csv_path || "Generated"}</div></div>
+      `;
+    }
+    $("btnLoadTax").onclick = loadTax;
+
+    $("btnSaveCfg").onclick = async () => {
+      try {
+        await api("/api/settings", {
+          method: "PATCH",
+          body: JSON.stringify({
+            manager_pin: mgrPin,
+            updates: {
+              printer_mode: $("cfgMode").value,
+              receipt_printer_name: $("cfgPrinter").value.trim(),
+              tax_rate: parseFloat($("cfgTax").value || "0"),
+            },
+          }),
+        });
+        alert("Settings saved.");
+      } catch (e) { alert(e.message); }
+    };
+  </script>
+</body>
+</html>

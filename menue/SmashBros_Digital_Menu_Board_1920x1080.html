@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smash Bros Restaurant — Official Digital Menu Board (Electric Cyan Edition)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Cairo:wght@600;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #14171A;
+      color: #F8FAFC;
+      font-family: 'Montserrat', sans-serif;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 12% 15%, rgba(22, 207, 242, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(133, 139, 141, 0.15) 0%, transparent 45%),
+        linear-gradient(180deg, #181C21 0%, #101215 100%);
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 4px, transparent 4px, transparent 24px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .menu-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 30px 45px 25px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 8px solid #24282B;
+      box-shadow: inset 0 0 100px rgba(0,0,0,0.8), 0 0 40px rgba(0,0,0,0.9);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2D353F;
+      padding-bottom: 18px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-logo-badge {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid #16CFF2;
+      box-shadow: 0 0 25px rgba(22, 207, 242, 0.5), inset 0 0 15px rgba(22, 207, 242, 0.3);
+      background: #24282B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: #16CFF2;
+      text-shadow: 0 0 10px rgba(22, 207, 242, 0.8);
+    }
+
+    .brand-title h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 54px;
+      letter-spacing: 3px;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    .brand-title h1 span {
+      color: #16CFF2;
+      text-shadow: 0 0 15px rgba(22, 207, 242, 0.6);
+    }
+
+    .brand-title .arabic-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #B9BEC0;
+      margin-top: 2px;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, rgba(22, 207, 242, 0.15), rgba(36, 40, 43, 0.8));
+      border: 1px solid #16CFF2;
+      border-radius: 8px;
+      padding: 10px 24px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(22, 207, 242, 0.2);
+    }
+
+    .header-banner .tagline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: #16CFF2;
+    }
+
+    .header-banner .spec {
+      font-size: 13px;
+      font-weight: 600;
+      color: #B9BEC0;
+      margin-top: 2px;
+    }
+
+    .brand-right { text-align: right; }
+
+    .location-tag {
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #B9BEC0;
+    }
+
+    .qsc-pill {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 5px 16px;
+      background: #1C2127;
+      border: 1px solid #16CFF2;
+      border-radius: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      color: #16CFF2;
+      letter-spacing: 2px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr 0.9fr;
+      gap: 35px;
+      margin-top: 22px;
+      flex: 1;
+    }
+
+    .category-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #16CFF2;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .category-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      background: #16CFF2;
+      box-shadow: 0 0 8px #16CFF2;
+      transform: rotate(45deg);
+    }
+
+    .category-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #858B8D;
+    }
+
+    .price-legend {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      padding: 4px 8px;
+      background: #1B1F24;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .leg-meal { color: #16CFF2; }
+    .leg-sand { color: #858B8D; }
+
+    .item-card {
+      background: rgba(36, 40, 43, 0.65);
+      border-left: 3px solid #363C42;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .item-card.hero-item {
+      background: linear-gradient(90deg, rgba(168, 74, 40, 0.22) 0%, rgba(36, 40, 43, 0.8) 100%);
+      border-left: 4px solid #A84A28;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .item-name-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      color: #F8FAFC;
+      letter-spacing: 1px;
+    }
+
+    .badge {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+    }
+
+    .badge-hero {
+      background: #A84A28;
+      color: #FFFFFF;
+      font-weight: 900;
+    }
+
+    .badge-steel {
+      background: #363C42;
+      color: #B9BEC0;
+      border: 1px solid #858B8D;
+    }
+
+    .price-dual {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .price-meal-box {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: #16CFF2;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(22, 207, 242, 0.4);
+    }
+
+    .price-meal-box small {
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #B9BEC0;
+      margin-left: 2px;
+    }
+
+    .price-sand-box {
+      font-size: 11px;
+      font-weight: 700;
+      color: #858B8D;
+      margin-top: 2px;
+    }
+
+    .price-single {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: #FFFFFF;
+    }
+
+    .price-single small {
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      color: #16CFF2;
+      font-weight: 700;
+    }
+
+    .item-desc {
+      font-size: 11px;
+      font-weight: 500;
+      color: #B9BEC0;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .item-desc-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #858B8D;
+      margin-top: 2px;
+      direction: rtl;
+    }
+
+    footer {
+      border-top: 2px solid #2D353F;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #B9BEC0;
+    }
+
+    .feature-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #FFFFFF;
+    }
+
+    .feature-chip span { color: #16CFF2; }
+
+    .footer-center {
+      color: #16CFF2;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+    }
+
+    .app-badge {
+      background: #1C2127;
+      border: 1px solid #363C42;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-container">
+
+    <header>
+      <div class="brand-left">
+        <img src="../packaging/SmashBros_Official_Horizontal_Logo_Master.png" alt="Smash Bros Restaurant" style="height: 85px; object-fit: contain;">
+      </div>
+
+      <div class="header-banner">
+        <div class="tagline">★ PURE SMASHED PERFECTION ★</div>
+        <div class="spec">100% Certified Fresh Beef • Smashed to Lacy Crisp Perfection</div>
+      </div>
+
+      <div class="brand-right">
+        <div class="location-tag">نادي قطر الرياضي — بوابة 4</div>
+        <div class="qsc-pill">QSC GATE 4 • DAFNA</div>
+      </div>
+    </header>
+
+    <div class="menu-grid">
+
+      <!-- COL 1: BURGERS -->
+      <div class="category-col">
+        <div class="category-header">
+          <div class="category-title"><div class="cat-dot"></div> SMASH BURGERS</div>
+          <div class="category-ar">برجر سماش</div>
+        </div>
+
+        <div class="price-legend">
+          <span class="leg-meal">★ MEAL (+Fries & Drink)</span>
+          <span class="leg-sand">| SANDWICH ONLY</span>
+        </div>
+
+        <!-- Single Smash -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">CLASSIC SINGLE SMASH</div>
+              <span class="badge badge-steel">75G</span>
+            </div>
+            <div class="price-dual">
+              <div class="price-meal-box">32 <small>QAR</small></div>
+              <div class="price-sand-box">Sandwich: 22 QAR</div>
+            </div>
+          </div>
+          <div class="item-desc">Fresh 75g beef, American cheese, signature smash sauce, cucumber relish, grilled onion, soft potato bun.</div>
+          <div class="item-desc-ar">شريحة لحم طازج 75غ، جبنة أمريكية، صوص سماش، ريليش خيار، بصل مشوي، خبز بطاطا.</div>
+        </div>
+
+        <!-- Double Smash -->
+        <div class="item-card hero-item">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">CLASSIC DOUBLE SMASH</div>
+              <span class="badge badge-hero">HERO • 150G</span>
+            </div>
+            <div class="price-dual">
+              <div class="price-meal-box">38 <small>QAR</small></div>
+              <div class="price-sand-box">Sandwich: 28 QAR</div>
+            </div>
+          </div>
+          <div class="item-desc">Twin 75g lacy-crust patties, double American cheese, house smash sauce, diced pickles, caramelized grill onion.</div>
+          <div class="item-desc-ar">شريحتين لحم مقرمشة 150غ، دبل جبنة أمريكية، صوص سماش الخاص، مخلل، بصل مكرمل.</div>
+        </div>
+
+        <!-- Truffle Mushroom -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">TRUFFLE MUSHROOM SMASH</div>
+              <span class="badge badge-steel">GOURMET</span>
+            </div>
+            <div class="price-dual">
+              <div class="price-meal-box">46 <small>QAR</small></div>
+              <div class="price-sand-box">Sandwich: 36 QAR</div>
+            </div>
+          </div>
+          <div class="item-desc">Twin smashed beef, rich chestnut mushroom Duxelles, sautéed mushrooms, melting Kaşar cheese, Truffle Mayo.</div>
+          <div class="item-desc-ar">دبل سماش، دوكسيل فطر الكستناء، فطر سوتيه، جبنة قشقوان ذائبة، مايونيز الكمأة الأسود.</div>
+        </div>
+
+        <!-- Smoky Cheddar -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">SMOKY CHEDDAR & ONION</div>
+              <span class="badge badge-steel">LOADED</span>
+            </div>
+            <div class="price-dual">
+              <div class="price-meal-box">42 <small>QAR</small></div>
+              <div class="price-sand-box">Sandwich: 32 QAR</div>
+            </div>
+          </div>
+          <div class="item-desc">Twin smashed beef, velvety warm house cheddar sauce, caramelized onions, double cheddar, crunchy fried onions.</div>
+          <div class="item-desc-ar">دبل سماش، صوص جبن الشيدر الدافئ، بصل مكرمل، جبنة شيدر، بصل مقلي مقرمش.</div>
+        </div>
+
+        <!-- Prime Crispy Chicken -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">PRIME CRISPY CHICKEN</div>
+              <span class="badge badge-hero">CRISPY</span>
+            </div>
+            <div class="price-dual">
+              <div class="price-meal-box">40 <small>QAR</small></div>
+              <div class="price-sand-box">Sandwich: 30 QAR</div>
+            </div>
+          </div>
+          <div class="item-desc">Buttermilk-brined chicken thigh, panko crunch, Korean Gochujang glaze & mayo, pickled purple cabbage slaw.</div>
+          <div class="item-desc-ar">دجاج مقرمش منقوع باللبن، صوص الجوتشوجانج الكوري، كولسلو الملفوف البنفسجي المخلل.</div>
+        </div>
+      </div>
+
+      <!-- COL 2: SIDES -->
+      <div class="category-col">
+        <div class="category-header">
+          <div class="category-title"><div class="cat-dot"></div> SIGNATURE SIDES</div>
+          <div class="category-ar">المقبلات والبطاطس</div>
+        </div>
+
+        <!-- Crinkle Fries -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">SEASONED CRINKLE FRIES</div>
+              <span class="badge badge-steel">180G</span>
+            </div>
+            <div class="price-single">10 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Golden crinkle-cut fries tossed with signature house seasoning salt and savory herbs.</div>
+          <div class="item-desc-ar">بطاطس كرينكل ذهبية مقرمشة مع ملح وتوابل سماش بروز الخاصة.</div>
+        </div>
+
+        <!-- Loaded Dirty Fries -->
+        <div class="item-card hero-item">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">SMASH BROS DIRTY FRIES</div>
+              <span class="badge badge-hero">CHEF HERO</span>
+            </div>
+            <div class="price-single">24 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Crispy fries smothered in warm cheddar cheese sauce, chopped smash beef patty, house sauce & pickled jalapeños.</div>
+          <div class="item-desc-ar">بطاطس مغطاة بصوص جبن الشيدر الدافئ، شريحة لحم سماش مقطعة، صوص سماش، وهالبينو.</div>
+        </div>
+
+        <!-- Mac & Cheese Balls -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">CRISPY MAC & CHEESE BALLS</div>
+              <span class="badge badge-steel">4 PCS</span>
+            </div>
+            <div class="price-single">18 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Four panko-crusted elbow macaroni bites filled with cheddar and mozzarella mornay, fried golden with dip.</div>
+          <div class="item-desc-ar">4 كرات ماك أند تشيز مقرمشة بالبانكو، محشوة بجبن الشيدر والموزاريلا، تقدم مع صوص للتغميس.</div>
+        </div>
+
+        <!-- Onion Rings -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">CRISPY ONION RINGS</div>
+              <span class="badge badge-steel">8 PCS</span>
+            </div>
+            <div class="price-single">14 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Fresh large cut onion rings dipped in sparkling soda batter and crispy panko breadcrumbs, served with house sauce.</div>
+          <div class="item-desc-ar">حلقات بصل طازجة في خليط الصودا الخفيف والمقرمش مع فتات البانكو، تقدم مع صوص.</div>
+        </div>
+
+        <!-- VIP Combo Box -->
+        <div style="background: #181C21; border: 2px dashed #16CFF2; border-radius: 6px; padding: 12px; margin-top: 10px; text-align: center;">
+          <div style="font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: #16CFF2; letter-spacing: 2px;">★ THE ULTIMATE TRUFFLE VIP COMBO ★</div>
+          <div style="font-size: 11px; color: #B9BEC0; margin: 4px 0;">Truffle Mushroom Smash + Crispy Mac & Cheese Balls + Signature Shake</div>
+          <div style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #FFFFFF;">65 <span style="font-size: 14px; color: #16CFF2;">QAR</span></div>
+        </div>
+      </div>
+
+      <!-- COL 3: SHAKES & DRINKS -->
+      <div class="category-col">
+        <div class="category-header">
+          <div class="category-title"><div class="cat-dot"></div> SHAKES & DRINKS</div>
+          <div class="category-ar">الميلك شيك والمشروبات</div>
+        </div>
+
+        <!-- Banana Brownie Shake -->
+        <div class="item-card hero-item">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">BANANA BROWNIE SHAKE</div>
+              <span class="badge badge-hero">SIGNATURE</span>
+            </div>
+            <div class="price-single">22 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Vanilla cream, fresh ripe banana, blended with chunks of our in-house baked dark chocolate brownie (16oz).</div>
+          <div class="item-desc-ar">آيس كريم فانيلا، موز طازج، ممزوج مع قطع براوني الشوكولاتة الداكنة المخبوزة يومياً.</div>
+        </div>
+
+        <!-- Strawberry Shake -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">REAL STRAWBERRY SHAKE</div>
+              <span class="badge badge-steel">REAL FRUIT</span>
+            </div>
+            <div class="price-single">20 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Real whole strawberries, strawberry reduction marmalade, velvety milk and vanilla ice cream (16oz).</div>
+          <div class="item-desc-ar">فراولة طازجة كاملة، مربى فراولة مركزة، حليب طازج وآيس كريم فانيلا غني.</div>
+        </div>
+
+        <!-- Chocolate Shake -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">CLASSIC CHOCOLATE SHAKE</div>
+              <span class="badge badge-steel">CLASSIC</span>
+            </div>
+            <div class="price-single">18 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Decadent chocolate ice cream, whole milk, rich Belgian chocolate drizzle (16oz).</div>
+          <div class="item-desc-ar">آيس كريم شوكولاتة فاخر، حليب كامل الدسم، خطوط شوكولاتة بلجيكية داكنة.</div>
+        </div>
+
+        <!-- Craft Lemonade -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">CITRUS CRAFT LEMONADE</div>
+              <span class="badge badge-hero">FRESH</span>
+            </div>
+            <div class="price-single">12 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Fresh-squeezed lemon and sweet orange juice infused with house citrus zest syrup, served ice-cold.</div>
+          <div class="item-desc-ar">عصير ليمون وبرتقال طازج مع شربات قشر الحمضيات الطبيعي، يُقدم مثلجاً.</div>
+        </div>
+
+        <!-- Soft Drinks -->
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-name-group">
+              <div class="item-name">SOFT DRINK CAN (330ML)</div>
+            </div>
+            <div class="price-single">5 <small>QAR</small></div>
+          </div>
+          <div class="item-desc">Coca-Cola, Coca-Cola Zero, Sprite, Fanta, Mineral Water.</div>
+          <div class="item-desc-ar">كوكاكولا، كوكاكولا زيرو، سبرايت، فانتا، مياه معدنية.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <div class="feature-chip"><span>⚡</span> Smashed Fresh to Order</div>
+      <div class="feature-chip"><span>🍔</span> Martin's / Gourmet Potato Buns</div>
+      <div class="feature-chip"><span>🔥</span> 100% Certified Beef Chuck Blend</div>
+
+      <div class="footer-center">
+        🚗 CURBSIDE CAR SERVICE AVAILABLE — HONK OR WHATSAPP TO ORDER
+      </div>
+
+      <div class="footer-right">
+        <div class="app-badge">Order on Talabat</div>
+        <div class="app-badge">Order on Snoonu</div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smash Bros Restaurant — 3-Panel Outdoor Commercial Menu Board</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Cairo:wght@700;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0B0D0F;
+      color: #F6F5F2;
+      font-family: 'Montserrat', sans-serif;
+      padding: 30px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(168, 74, 40, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(59, 109, 129, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #131518 0%, #0A0C0E 100%);
+    }
+
+    /* MASTER TOP HEADER */
+    .master-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2D353F;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+
+    .master-logo {
+      height: 75px;
+      object-fit: contain;
+    }
+
+    .header-center-info {
+      text-align: center;
+      background: #15181B;
+      border: 1px solid #2A313A;
+      padding: 8px 24px;
+      border-radius: 6px;
+    }
+
+    .header-center-info .title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: #A84A28;
+    }
+
+    .header-center-info .desc {
+      font-size: 11.5px;
+      color: #CBCFCA;
+      font-weight: 600;
+    }
+
+    .header-right-loc {
+      text-align: right;
+    }
+
+    .loc-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #CBCFCA;
+    }
+
+    .loc-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 3px 12px;
+      background: #172026;
+      border: 1px solid #3B6D81;
+      border-radius: 15px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      color: #16CFF2;
+    }
+
+    /* 3-PANEL OUTDOOR CONTAINER */
+    .triptych-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 25px;
+      flex: 1;
+    }
+
+    /* PANEL STRUCTURE (CORTEN RUST STEEL INDUSTRIAL FRAME) */
+    .menu-panel {
+      background: #121417;
+      border: 3px solid #303740;
+      border-radius: 12px;
+      position: relative;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 40px rgba(0,0,0,0.6);
+      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 3px, transparent 3px, transparent 20px);
+    }
+
+    /* Corten corner rivets */
+    .menu-panel::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 5px;
+      background: #A84A28;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .panel-header {
+      border-bottom: 2px solid #282F38;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .panel-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .panel-title span {
+      color: #16CFF2;
+    }
+
+    .panel-ar-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #858B8D;
+      text-align: right;
+    }
+
+    /* ========================================================
+       PANEL 1: BURGER SMASH (SANDWICHES & HERO ITEMS)
+       ======================================================== */
+    .hero-burger-box {
+      background: #181B1F;
+      border: 2px solid #A84A28;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(168,74,40,0.25);
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .item-name-bold {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-code-pill {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      background: #A84A28;
+      color: #FFF;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .item-price-sand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: #CBCFCA;
+      line-height: 1;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #2E3640;
+    }
+
+    .check-item {
+      font-size: 11px;
+      color: #CBCFCA;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .check-item::before {
+      content: "☑";
+      color: #A84A28;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* Sub-burger listings */
+    .sub-burger-row {
+      background: #15181B;
+      border: 1px solid #252C34;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sub-burger-row.truffle-border {
+      border-left: 4px solid #3B6D81;
+      background: linear-gradient(90deg, rgba(59,109,129,0.15) 0%, rgba(21,24,27,0.9) 100%);
+    }
+
+    .sub-burger-row.cheddar-border {
+      border-left: 4px solid #E59838;
+      background: linear-gradient(90deg, rgba(229,152,56,0.12) 0%, rgba(21,24,27,0.9) 100%);
+    }
+
+    .sub-burger-row.single-border {
+      border-left: 4px solid #CBCFCA;
+    }
+
+    .sub-burger-info .name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 19px;
+      color: #FFF;
+      letter-spacing: 0.8px;
+    }
+
+    .sub-burger-info .desc {
+      font-size: 10.5px;
+      color: #858B8D;
+      margin-top: 2px;
+    }
+
+    .sub-burger-price {
+      text-align: right;
+    }
+
+    .sub-burger-price .sand-p {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      color: #CBCFCA;
+    }
+
+    .sub-burger-price .meal-opt {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #A84A28;
+    }
+
+    /* ========================================================
+       PANEL 2: THE COMBOS (MEALS & VIP)
+       ======================================================== */
+    .combo-promo-badge {
+      background: linear-gradient(90deg, #A84A28 0%, #1A2228 100%);
+      border: 1px solid #A84A28;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .combo-promo-badge .main {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: #FFF;
+      letter-spacing: 1.5px;
+    }
+
+    .combo-promo-badge .sub {
+      font-size: 10.5px;
+      color: #CBCFCA;
+      font-weight: 700;
+    }
+
+    .combo-item-card {
+      background: #16191D;
+      border-left: 4px solid #A84A28;
+      padding: 9px 14px;
+      margin-bottom: 8px;
+      border-radius: 0 6px 6px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .combo-item-card.hero-combo {
+      border-left: 5px solid #16CFF2;
+      background: linear-gradient(90deg, rgba(22,207,242,0.18) 0%, rgba(22,25,29,0.95) 100%);
+    }
+
+    .combo-item-card.chicken-combo {
+      border-left: 4px solid #E59838;
+      background: linear-gradient(90deg, rgba(229,152,56,0.15) 0%, rgba(22,25,29,0.95) 100%);
+    }
+
+    .combo-left .c-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: #FFF;
+      letter-spacing: 0.8px;
+    }
+
+    .combo-left .c-includes {
+      font-size: 10.5px;
+      color: #858B8D;
+      margin-top: 1px;
+    }
+
+    .combo-price-block {
+      text-align: right;
+    }
+
+    .combo-price-block .p-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: #16CFF2;
+      line-height: 1;
+    }
+
+    .combo-price-block small {
+      font-size: 13px;
+      color: #CBCFCA;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    /* VIP Banner */
+    .vip-banner-box {
+      background: linear-gradient(135deg, #1C2127 0%, #101417 100%);
+      border: 2px dashed #A84A28;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .vip-left .vip-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: #FFAA33;
+      letter-spacing: 1.5px;
+    }
+
+    .vip-left .vip-desc {
+      font-size: 11px;
+      color: #CBCFCA;
+      margin-top: 2px;
+    }
+
+    .vip-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      color: #16CFF2;
+      line-height: 1;
+    }
+
+    /* ========================================================
+       PANEL 3: SIDES & PREMIUM SHAKES
+       ======================================================== */
+    .sides-section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: #A84A28;
+      border-bottom: 1px solid #282E36;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .hero-side-card {
+      background: #171A1E;
+      border: 2px solid #3B6D81;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .side-row-compact {
+      background: #15181B;
+      border: 1px solid #242A32;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .side-row-compact .s-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .side-row-compact .s-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: #16CFF2;
+    }
+
+    /* Shakes Row */
+    .shake-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .shake-mini-card {
+      background: #14171A;
+      border: 1px solid #282E36;
+      border-radius: 6px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .shake-mini-card .sh-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: #FFF;
+      line-height: 1.1;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shake-mini-card .sh-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: #16CFF2;
+      margin-top: 4px;
+    }
+
+    .soft-drink-bar {
+      background: #16191D;
+      border: 1px solid #252B33;
+      border-radius: 6px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #CBCFCA;
+    }
+
+    /* BOTTOM GLOBAL FOOTER */
+    .global-footer {
+      border-top: 2px solid #2D353F;
+      padding-top: 14px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #CBCFCA;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTER HEADER -->
+  <header class="master-header">
+    <img src="../packaging/SmashBros_Official_Horizontal_Logo_Master.png" alt="Smash Bros Restaurant" class="master-logo">
+
+    <div class="header-center-info">
+      <div class="title">★ 100% FRESH CHILLED BEEF • SMASHED TO ORDER ★</div>
+      <div class="desc">Soft Toasted Gourmet Potato Buns • Lacy Crisp Seared Edges • Artisan Craft Sauces</div>
+    </div>
+
+    <div class="header-right-loc">
+      <div class="loc-ar">نادي قطر الرياضي — بوابة 4</div>
+      <div class="loc-badge">QSC GATE 4 • DAFNA, DOHA</div>
+    </div>
+  </header>
+
+  <!-- 3-PANEL COMMERCIAL OUTDOOR TRIPTYCH -->
+  <div class="triptych-container">
+
+    <!-- ==========================================
+         PANEL 1: BURGER SMASH (SANDWICHES & RECIPES)
+         ========================================== -->
+    <div class="menu-panel">
+      <div>
+        <div class="panel-header">
+          <div class="panel-title">BURGER <span>SMASH</span></div>
+          <div class="panel-ar-title">برجر سماش<br/><small style="font-size:10px; color:#CBCFCA;">ساندوتش منفرد</small></div>
+        </div>
+
+        <!-- HERO BURGER: DOUBLE SMASH -->
+        <div class="hero-burger-box">
+          <div class="hero-top-row">
+            <div class="item-name-bold">
+              CLASSIC DOUBLE SMASH (HERO)
+              <span class="item-code-pill">SB-01</span>
+            </div>
+            <div class="item-price-sand">40 <span style="font-size:14px; color:#A84A28;">QAR</span></div>
+          </div>
+          <div class="checklist-grid">
+            <div class="check-item">Twin 75g Smashed Beef (150g)</div>
+            <div class="check-item">Double Melted American Cheese</div>
+            <div class="check-item">Secret House Smash Sauce</div>
+            <div class="check-item">Diced Sour Dill Pickles</div>
+            <div class="check-item">Caramelized Sweet Onions</div>
+            <div class="check-item">Butter-Toasted Potato Bun</div>
+          </div>
+        </div>
+
+        <!-- BURGER 2: THE CLASSIC SINGLE -->
+        <div class="sub-burger-row single-border">
+          <div class="sub-burger-info">
+            <div class="name">THE CLASSIC SINGLE (75G) <span style="font-size:9px; background:#363D47; color:#FFF; padding:2px 5px; border-radius:3px;">SB-00</span></div>
+            <div class="desc">Single 75g beef patty, American cheese, smash sauce, pickles, grilled onion.</div>
+          </div>
+          <div class="sub-burger-price">
+            <div class="sand-p">32 <small style="font-size:13px; color:#A84A28;">QAR</small></div>
+            <div class="meal-opt">Meal: 46 QAR</div>
+          </div>
+        </div>
+
+        <!-- BURGER 3: TRUFFLE MUSHROOM -->
+        <div class="sub-burger-row truffle-border">
+          <div class="sub-burger-info">
+            <div class="name">TRUFFLE MUSHROOM SMASH <span style="font-size:9px; background:#3B6D81; color:#FFF; padding:2px 5px; border-radius:3px;">SB-02</span></div>
+            <div class="desc">Twin patties, sautéed mushrooms, chestnut Duxelles, Kaşar cheese, Truffle Mayo.</div>
+          </div>
+          <div class="sub-burger-price">
+            <div class="sand-p">48 <small style="font-size:13px; color:#16CFF2;">QAR</small></div>
+            <div class="meal-opt">Meal: 62 QAR</div>
+          </div>
+        </div>
+
+        <!-- BURGER 4: SMOKY CHEDDAR -->
+        <div class="sub-burger-row cheddar-border">
+          <div class="sub-burger-info">
+            <div class="name">SMOKY CHEDDAR & ONION <span style="font-size:9px; background:#E59838; color:#14171A; padding:2px 5px; border-radius:3px; font-weight:800;">SB-03</span></div>
+            <div class="desc">Twin patties, warm cheddar cheese sauce, crispy fried onion strings, BBQ glaze.</div>
+          </div>
+          <div class="sub-burger-price">
+            <div class="sand-p">44 <small style="font-size:13px; color:#FFAA33;">QAR</small></div>
+            <div class="meal-opt">Meal: 58 QAR</div>
+          </div>
+        </div>
+
+        <!-- BURGER 5: PRIME CRISPY CHICKEN -->
+        <div class="sub-burger-row" style="border-left: 4px solid #10B981;">
+          <div class="sub-burger-info">
+            <div class="name">PRIME CRISPY CHICKEN <span style="font-size:9px; background:#10B981; color:#FFF; padding:2px 5px; border-radius:3px;">SB-04</span></div>
+            <div class="desc">Buttermilk-fried chicken thigh, Gochujang glaze & mayo, red cabbage slaw.</div>
+          </div>
+          <div class="sub-burger-price">
+            <div class="sand-p">38 <small style="font-size:13px; color:#10B981;">QAR</small></div>
+            <div class="meal-opt">Meal: 52 QAR</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11px; color:#858B8D; border-top:1px solid #20262E; padding-top:8px;">
+        ⚡ All burgers smashed fresh to order • 100% Pure Beef
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PANEL 2: THE COMBOS (COMPLETE MEALS & SPECIALS)
+         ========================================== -->
+    <div class="menu-panel">
+      <div>
+        <div class="panel-header">
+          <div class="panel-title">THE <span>COMBOS</span></div>
+          <div class="panel-ar-title">وجبات الكومبو<br/><small style="font-size:10px; color:#16CFF2;">+بطاطس ومشروب</small></div>
+        </div>
+
+        <!-- MAKE IT A MEAL BANNER -->
+        <div class="combo-promo-badge">
+          <div>
+            <div class="main">MAKE IT A MEAL: +14 QAR</div>
+            <div class="sub">Includes 180g Crinkle Fries + Cold Soft Drink Can (330ml)</div>
+          </div>
+          <div style="font-size:26px;">🍟🥤</div>
+        </div>
+
+        <!-- MEAL 1: SINGLE -->
+        <div class="combo-item-card">
+          <div class="combo-left">
+            <div class="c-name">CLASSIC SINGLE SMASH MEAL</div>
+            <div class="c-includes">75g Single Beef + Crinkle Fries + Drink • <b style="color:#A84A28;">SB-M00</b></div>
+          </div>
+          <div class="combo-price-block">
+            <div class="p-num">62 <small>QAR</small></div>
+          </div>
+        </div>
+
+        <!-- MEAL 2: HERO DOUBLE -->
+        <div class="combo-item-card hero-combo">
+          <div class="combo-left">
+            <div class="c-name">HERO CLASSIC DOUBLE MEAL ★</div>
+            <div class="c-includes">150g Twin Beef + 2x Cheese + Crinkle Fries + Drink • <b style="color:#16CFF2;">SB-M01</b></div>
+          </div>
+          <div class="combo-price-block">
+            <div class="p-num">54 <small>QAR</small></div>
+          </div>
+        </div>
+
+        <!-- MEAL 3: PRIME CHICKEN -->
+        <div class="combo-item-card chicken-combo">
+          <div class="combo-left">
+            <div class="c-name">PRIME CRISPY CHICKEN MEAL</div>
+            <div class="c-includes">Panko Crispy Chicken + Red Slaw + Fries + Drink • <b style="color:#E59838;">SB-M02</b></div>
+          </div>
+          <div class="combo-price-block">
+            <div class="p-num">52 <small>QAR</small></div>
+          </div>
+        </div>
+
+        <!-- MEAL 4: SMOKY CHEDDAR -->
+        <div class="combo-item-card">
+          <div class="combo-left">
+            <div class="c-name">SMOKY CHEDDAR MEAL</div>
+            <div class="c-includes">Twin Beef + Cheddar Sauce + Fried Onions + Fries + Drink • <b style="color:#A84A28;">SB-M03</b></div>
+          </div>
+          <div class="combo-price-block">
+            <div class="p-num">58 <small>QAR</small></div>
+          </div>
+        </div>
+
+        <!-- MEAL 5: TRUFFLE GOURMET -->
+        <div class="combo-item-card" style="border-left: 4px solid #3B6D81;">
+          <div class="combo-left">
+            <div class="c-name">TRUFFLE GOURMET MEAL</div>
+            <div class="c-includes">Twin Beef + Chestnut Duxelles + Truffle Mayo + Fries + Drink • <b style="color:#3B6D81;">SB-M04</b></div>
+          </div>
+          <div class="combo-price-block">
+            <div class="p-num">62 <small>QAR</small></div>
+          </div>
+        </div>
+
+        <!-- VIP TRUFFLE COMBO -->
+        <div class="vip-banner-box">
+          <div class="vip-left">
+            <div class="vip-title">★ ULTIMATE TRUFFLE VIP COMBO ★</div>
+            <div class="vip-desc">Truffle Smash Burger + Mac & Cheese Balls (4pcs) + Any Milkshake • <b style="color:#FFAA33;">SB-VIP-01</b></div>
+          </div>
+          <div class="vip-price">78 <span style="font-size:16px; color:#CBCFCA;">QAR</span></div>
+        </div>
+      </div>
+
+      <div style="font-size:11px; color:#858B8D; border-top:1px solid #20262E; padding-top:8px;">
+        💡 Save QAR 3 to QAR 5 vs buying items separately!
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PANEL 3: SIDES & SHAKES (CRUNCH & DIPS)
+         ========================================== -->
+    <div class="menu-panel">
+      <div>
+        <div class="panel-header">
+          <div class="panel-title">SIDES & <span>SHAKES</span></div>
+          <div class="panel-ar-title">المقبلات والميلك شيك<br/><small style="font-size:10px; color:#16CFF2;">مقرمشات طازجة</small></div>
+        </div>
+
+        <!-- HERO SIDE: DIRTY FRIES -->
+        <div class="hero-side-card">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:#FFF; letter-spacing:1px;">
+              SMASH BROS DIRTY FRIES
+              <span style="font-size:9px; background:#3B6D81; color:#FFF; padding:2px 5px; border-radius:3px;">SB-06</span>
+            </div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:26px; color:#16CFF2;">28 <span style="font-size:13px; color:#CBCFCA;">QAR</span></div>
+          </div>
+          <div style="font-size:11px; color:#CBCFCA; margin-top:4px;">
+            Crispy crinkle fries, warm cheddar sauce, chopped seared beef, pickled jalapeños, crispy fried onions.
+          </div>
+        </div>
+
+        <!-- SIDES ROWS -->
+        <div class="side-row-compact">
+          <div>
+            <div class="s-name">CRISPY MAC & CHEESE BALLS (4 PCS) <span style="font-size:9px; color:#858B8D;">SB-07</span></div>
+            <div style="font-size:10px; color:#858B8D;">Panko-breaded 3-cheese macaroni + smash dip</div>
+          </div>
+          <div class="s-price">22 QAR</div>
+        </div>
+
+        <div class="side-row-compact">
+          <div>
+            <div class="s-name">BATTERED ONION RINGS (8 PCS) <span style="font-size:9px; color:#858B8D;">SB-08</span></div>
+            <div style="font-size:10px; color:#858B8D;">Jumbo soda-battered onion rings + smoky dip</div>
+          </div>
+          <div class="s-price">18 QAR</div>
+        </div>
+
+        <div class="side-row-compact">
+          <div>
+            <div class="s-name">CRINKLE FRIES (180G) <span style="font-size:9px; color:#858B8D;">SB-05</span></div>
+            <div style="font-size:10px; color:#858B8D;">Golden ridged fries with house seasoned salt</div>
+          </div>
+          <div class="s-price">14 QAR</div>
+        </div>
+
+        <!-- SHAKES SECTION -->
+        <div class="sides-section-title" style="margin-top:14px;">
+          <div>PREMIUM HANDCRAFTED SHAKES</div>
+          <div style="font-family:'Cairo',sans-serif; font-size:13px; color:#858B8D;">الميلك شيك</div>
+        </div>
+
+        <div class="shake-cards-grid">
+          <div class="shake-mini-card">
+            <div class="sh-name">BANANA BROWNIE</div>
+            <div style="font-size:9.5px; color:#858B8D;">Banana + Brownie</div>
+            <div class="sh-price">26 QAR</div>
+            <div style="font-size:8.5px; color:#A84A28;">SB-10</div>
+          </div>
+
+          <div class="shake-mini-card">
+            <div class="sh-name">REAL STRAWBERRY</div>
+            <div style="font-size:9.5px; color:#858B8D;">Fruit Swirl + Cream</div>
+            <div class="sh-price">26 QAR</div>
+            <div style="font-size:8.5px; color:#A84A28;">SB-11</div>
+          </div>
+
+          <div class="shake-mini-card">
+            <div class="sh-name">CLASSIC CHOCOLATE</div>
+            <div style="font-size:9.5px; color:#858B8D;">Belgian Cocoa Fudge</div>
+            <div class="sh-price">24 QAR</div>
+            <div style="font-size:8.5px; color:#A84A28;">SB-12</div>
+          </div>
+        </div>
+
+        <!-- DRINKS BAR -->
+        <div class="soft-drink-bar">
+          <div>
+            <b>CITRUS CRAFT LEMONADE:</b> 14 QAR (SB-12) &nbsp;|&nbsp; <b>SOFT DRINK CAN (330ml):</b> 6 QAR (SB-13)
+          </div>
+          <div style="color:#16CFF2; font-weight:700;">ICE COLD</div>
+        </div>
+      </div>
+
+      <div style="font-size:11px; color:#858B8D; border-top:1px solid #20262E; padding-top:8px;">
+        🥤 Upgrade any meal drink to a signature Milkshake for only +12 QAR!
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="global-footer">
+    <div>🚗 Curbside Car Service Available at Qatar Sports Club Gate 4</div>
+    <div>★ ALL MEALS INCLUDE SEASONED CRINKLE FRIES (180G) + COLD SOFT DRINK CAN (330ML) ★</div>
+    <div>🛵 Order Online via Talabat & Snoonu</div>
+  </footer>
+
+</body>
+</html>

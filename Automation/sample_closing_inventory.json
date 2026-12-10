@@ -1,0 +1,77 @@
+{
+  "ING-01": {
+    "opening": 8000,
+    "received": 15000,
+    "closing": 8600
+  },
+  "ING-02": {
+    "opening": 3000,
+    "received": 5000,
+    "closing": 5600
+  },
+  "ING-03": {
+    "opening": 120,
+    "received": 96,
+    "closing": 90
+  },
+  "ING-04": {
+    "opening": 250,
+    "received": 168,
+    "closing": 222
+  },
+  "ING-05": {
+    "opening": 2500,
+    "received": 0,
+    "closing": 1150
+  },
+  "ING-06": {
+    "opening": 3000,
+    "received": 0,
+    "closing": 850
+  },
+  "ING-07": {
+    "opening": 1000,
+    "received": 1000,
+    "closing": 1400
+  },
+  "ING-08": {
+    "opening": 1500,
+    "received": 0,
+    "closing": 400
+  },
+  "ING-09": {
+    "opening": 2000,
+    "received": 0,
+    "closing": 700
+  },
+  "ING-10": {
+    "opening": 2000,
+    "received": 0,
+    "closing": 1400
+  },
+  "ING-11": {
+    "opening": 15000,
+    "received": 20000,
+    "closing": 16500
+  },
+  "ING-16": {
+    "opening": 96,
+    "received": 72,
+    "closing": 58
+  },
+  "PKG-01": {
+    "opening": 450,
+    "received": 0,
+    "closing": 361
+  },
+  "PKG-02": {
+    "opening": 800,
+    "received": 0,
+    "closing": 668
+  },
+  "PKG-04": {
+    "opening": 150,
+    "received": 0,
+    "closing": 118
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "store_name_en": "SMASH BROS RESTAURANT",
+  "store_name_ar": "مطعم سماش بروز",
+  "city": "Doha, Qatar",
+  "cr_number": "255458",
+  "tax_card": "5009339524",
+  "currency": "QAR",
+  "tax_rate": 0.0,
+  "delivery_commission_rate": 0.22,
+  "dhareeba_tax_rate": 0.10,
+  "printer_mode": "preview_mode",
+  "receipt_printer_name": "",
+  "network_printer_ip": "",
+  "network_printer_port": 9100,
+  "print_kot_on_cashier_printer": true,
+  "open_drawer_on_cash": true,
+  "paper_width_chars": 42,
+  "server_host": "0.0.0.0",
+  "server_port": 8765
+}

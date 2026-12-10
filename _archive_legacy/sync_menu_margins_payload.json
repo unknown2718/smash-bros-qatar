@@ -1,0 +1,295 @@
+[
+  {
+    "op": "write",
+    "range": "'Menu Margins'!A6:K25",
+    "data": [
+      [
+        "SB-00",
+        "The Classic Single Smash (75g)",
+        7.637,
+        32,
+        "=D6-C6",
+        "=C6/D6",
+        "=E6/D6",
+        36,
+        "=H6*0.22",
+        "=H6-I6",
+        "=(J6-C6)/H6"
+      ],
+      [
+        "SB-01",
+        "The Classic Double Smash (Hero 150g)",
+        12.154,
+        40,
+        "=D7-C7",
+        "=C7/D7",
+        "=E7/D7",
+        46,
+        "=H7*0.22",
+        "=H7-I7",
+        "=(J7-C7)/H7"
+      ],
+      [
+        "SB-02",
+        "Truffle Mushroom Smash (Gourmet Hero)",
+        15.205,
+        48,
+        "=D8-C8",
+        "=C8/D8",
+        "=E8/D8",
+        55,
+        "=H8*0.22",
+        "=H8-I8",
+        "=(J8-C8)/H8"
+      ],
+      [
+        "SB-03",
+        "Smoky Cheddar & Crispy Onion",
+        12.61,
+        44,
+        "=D9-C9",
+        "=C9/D9",
+        "=E9/D9",
+        50,
+        "=H9*0.22",
+        "=H9-I9",
+        "=(J9-C9)/H9"
+      ],
+      [
+        "SB-04",
+        "Prime Crispy Chicken (Gochujang Slaw)",
+        7.58,
+        38,
+        "=D10-C10",
+        "=C10/D10",
+        "=E10/D10",
+        44,
+        "=H10*0.22",
+        "=H10-I10",
+        "=(J10-C10)/H10"
+      ],
+      [
+        "SB-05",
+        "Seasoned Crinkle-Cut Fries (180g)",
+        1.736,
+        14,
+        "=D11-C11",
+        "=C11/D11",
+        "=E11/D11",
+        16,
+        "=H11*0.22",
+        "=H11-I11",
+        "=(J11-C11)/H11"
+      ],
+      [
+        "SB-06",
+        "Smash Bros Loaded Dirty Fries",
+        7.918,
+        28,
+        "=D12-C12",
+        "=C12/D12",
+        "=E12/D12",
+        34,
+        "=H12*0.22",
+        "=H12-I12",
+        "=(J12-C12)/H12"
+      ],
+      [
+        "SB-07",
+        "Crispy Mac & Cheese Balls (4 pcs)",
+        4.731,
+        22,
+        "=D13-C13",
+        "=C13/D13",
+        "=E13/D13",
+        26,
+        "=H13*0.22",
+        "=H13-I13",
+        "=(J13-C13)/H13"
+      ],
+      [
+        "SB-08",
+        "Crispy Battered Onion Rings (8 pcs)",
+        2.204,
+        18,
+        "=D14-C14",
+        "=C14/D14",
+        "=E14/D14",
+        22,
+        "=H14*0.22",
+        "=H14-I14",
+        "=(J14-C14)/H14"
+      ],
+      [
+        "SB-09",
+        "Classic Chocolate Milkshake (16oz)",
+        2.92,
+        24,
+        "=D15-C15",
+        "=C15/D15",
+        "=E15/D15",
+        28,
+        "=H15*0.22",
+        "=H15-I15",
+        "=(J15-C15)/H15"
+      ],
+      [
+        "SB-10",
+        "Real Strawberry Milkshake (16oz)",
+        4.12,
+        26,
+        "=D16-C16",
+        "=C16/D16",
+        "=E16/D16",
+        30,
+        "=H16*0.22",
+        "=H16-I16",
+        "=(J16-C16)/H16"
+      ],
+      [
+        "SB-11",
+        "Banana Brownie Blast Shake (16oz)",
+        3.87,
+        26,
+        "=D17-C17",
+        "=C17/D17",
+        "=E17/D17",
+        30,
+        "=H17*0.22",
+        "=H17-I17",
+        "=(J17-C17)/H17"
+      ],
+      [
+        "SB-12",
+        "Fresh Citrus Craft Lemonade (16oz)",
+        3.1,
+        14,
+        "=D18-C18",
+        "=C18/D18",
+        "=E18/D18",
+        16,
+        "=H18*0.22",
+        "=H18-I18",
+        "=(J18-C18)/H18"
+      ],
+      [
+        "SB-13",
+        "Soft Drink Can (330ml)",
+        2.0,
+        6,
+        "=D19-C19",
+        "=C19/D19",
+        "=E19/D19",
+        7,
+        "=H19*0.22",
+        "=H19-I19",
+        "=(J19-C19)/H19"
+      ],
+      [
+        "SB-MEAL-00",
+        "Classic Single Meal (Single + Fries + Drink)",
+        11.873,
+        46,
+        "=D20-C20",
+        "=C20/D20",
+        "=E20/D20",
+        52,
+        "=H20*0.22",
+        "=H20-I20",
+        "=(J20-C20)/H20"
+      ],
+      [
+        "SB-MEAL-01",
+        "Hero Classic Double Meal (Double + Fries + Drink)",
+        16.39,
+        54,
+        "=D21-C21",
+        "=C21/D21",
+        "=E21/D21",
+        62,
+        "=H21*0.22",
+        "=H21-I21",
+        "=(J21-C21)/H21"
+      ],
+      [
+        "SB-MEAL-02",
+        "Truffle Gourmet Meal (Truffle + Fries + Drink)",
+        19.441,
+        62,
+        "=D22-C22",
+        "=C22/D22",
+        "=E22/D22",
+        70,
+        "=H22*0.22",
+        "=H22-I22",
+        "=(J22-C22)/H22"
+      ],
+      [
+        "SB-MEAL-03",
+        "Smoky Cheddar Meal (Cheddar + Fries + Drink)",
+        16.846,
+        58,
+        "=D23-C23",
+        "=C23/D23",
+        "=E23/D23",
+        66,
+        "=H23*0.22",
+        "=H23-I23",
+        "=(J23-C23)/H23"
+      ],
+      [
+        "SB-MEAL-04",
+        "Prime Crispy Chicken Meal (Chicken + Fries + Drink)",
+        11.816,
+        52,
+        "=D24-C24",
+        "=C24/D24",
+        "=E24/D24",
+        60,
+        "=H24*0.22",
+        "=H24-I24",
+        "=(J24-C24)/H24"
+      ],
+      [
+        "SB-VIP-01",
+        "Ultimate Truffle VIP Combo (Truffle + Mac Balls + Shake)",
+        24.306,
+        78,
+        "=D25-C25",
+        "=C25/D25",
+        "=E25/D25",
+        88,
+        "=H25*0.22",
+        "=H25-I25",
+        "=(J25-C25)/H25"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'Menu Margins'!C29",
+    "data": [
+      [
+        "Offering the Single Meal at QAR 46 in-store sets a clear premium benchmark in Dafna. Crucially, it makes the Hero Double Meal at QAR 54 (+QAR 8 for double 180g fresh Angus beef and double cheese) look like an irresistible value upgrade, naturally driving 75%+ of customer volume to the higher ticket."
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'Menu Margins'!C31",
+    "data": [
+      [
+        "Sides like Crispy Mac & Cheese Balls (QAR 22) and Onion Rings (QAR 18) cost only QAR 2.20 \u2013 4.70 to prepare. They deliver massive gross margins (>78%) and elevate Smash Bros to a high-end chef-driven brand rather than a generic burger joint."
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'Menu Margins'!C33",
+    "data": [
+      [
+        "With chestnut mushroom Duxelles and black truffle mayo, this gourmet burger commands QAR 48 in-store and QAR 55 on Talabat/Snoonu. It produces QAR 32.80 gross profit in-store and QAR 27.70 net cash profit on delivery, acting as your primary cash engine."
+      ]
+    ]
+  }
+]

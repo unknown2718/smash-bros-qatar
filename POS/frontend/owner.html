@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#a84a28" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <title>Smash Bros — Owner Live Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SB</div>
+      <div>
+        <div class="brand-title">OWNER LIVE MONITOR</div>
+        <div class="brand-sub" id="lastSync">Auto-refresh every 15s • Doha</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btnRefresh" style="display:none;">Refresh</button>
+  </header>
+
+  <div class="container">
+    <div class="panel-box" id="loginBox">
+      <h2>Owner Access</h2>
+      <div style="display:flex;gap:10px;max-width:340px;">
+        <input class="field" id="ownerPin" type="password" placeholder="Enter Manager PIN" />
+        <button class="btn btn-primary" id="btnOwnerLogin">Enter</button>
+      </div>
+    </div>
+
+    <div id="dash" style="display:none;">
+      <div class="grid-cards" id="kpiCards"></div>
+
+      <div class="panel-box">
+        <h3 style="margin-top:0;color:#f87171;">Security & Override Alerts (Voids, Discounts, Drawer Opens)</h3>
+        <div id="alertsList"></div>
+      </div>
+
+      <div class="panel-box">
+        <h3 style="margin-top:0;">Top Selling Items Today</h3>
+        <table><thead><tr><th>Item</th><th>Qty</th><th>Revenue</th></tr></thead><tbody id="topItemsBody"></tbody></table>
+      </div>
+
+      <div class="panel-box">
+        <h3 style="margin-top:0;">Latest Orders</h3>
+        <table><thead><tr><th>#</th><th>Channel</th><th>Pay</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let pin = "";
+    let timer = null;
+
+    async function refresh() {
+      const res = await fetch(`/api/owner/summary?pin=${encodeURIComponent(pin)}`);
+      if (!res.ok) throw new Error("Invalid Manager PIN");
+      const d = await res.json();
+      const t = d.totals;
+      const gp = t.total_sales - t.total_cogs;
+
+      $("kpiCards").innerHTML = `
+        <div class="stat-card"><div class="stat-label">Today's Sales</div><div class="stat-val" style="color:#34d399">QAR ${t.total_sales.toFixed(2)}</div></div>
+        <div class="stat-card"><div class="stat-label">Orders</div><div class="stat-val">${t.order_count}</div></div>
+        <div class="stat-card"><div class="stat-label">Cash / Card / Delivery</div><div style="font-size:15px;font-weight:800;margin-top:8px;">${t.cash_sales.toFixed(0)} / ${t.card_sales.toFixed(0)} / ${t.delivery_sales.toFixed(0)}</div></div>
+        <div class="stat-card"><div class="stat-label">Est. Gross Profit</div><div class="stat-val" style="color:#7dd3fc">QAR ${gp.toFixed(2)}</div></div>
+      `;
+
+      $("alertsList").innerHTML = d.alerts.length === 0
+        ? "<span style='color:var(--muted)'>No voids, discounts, or manual drawer opens logged.</span>"
+        : d.alerts.map((a) => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <span class="badge badge-danger">${a.event_type.toUpperCase()}</span>
+            <b>${a.actor_name}</b> — ${a.details} <small style="color:var(--muted)">(${a.created_at.slice(11,16)})</small>
+          </div>`).join("");
+
+      $("topItemsBody").innerHTML = d.top_items.map((i) => `
+        <tr><td>${i.name_en}</td><td><b>${i.qty}</b></td><td>QAR ${i.revenue.toFixed(2)}</td></tr>`).join("");
+
+      $("recentBody").innerHTML = d.recent_orders.map((o) => `
+        <tr>
+          <td>#${o.order_number}</td><td>${o.channel}</td><td>${o.payment_method}</td>
+          <td>QAR ${o.total.toFixed(2)}</td>
+          <td><span class="badge ${o.status==='paid'?'badge-ok':'badge-danger'}">${o.status}</span></td>
+        </tr>`).join("");
+
+      $("lastSync").textContent = `Live • Updated ${new Date().toLocaleTimeString()}`;
+    }
+
+    $("btnOwnerLogin").onclick = async () => {
+      pin = $("ownerPin").value.trim();
+      try {
+        await refresh();
+        $("loginBox").style.display = "none";
+        $("dash").style.display = "block";
+        $("btnRefresh").style.display = "inline-flex";
+        timer = setInterval(refresh, 15000);
+      } catch (e) { alert(e.message); }
+    };
+    $("btnRefresh").onclick = refresh;
+  </script>
+</body>
+</html>

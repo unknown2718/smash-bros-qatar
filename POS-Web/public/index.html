@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smash Bros POS — Cashier Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">SB</div>
+        <div>
+          <div class="brand-title">SMASH BROS POS <span style="color:#5ca4c0;font-weight:600">مطعم سماش بروز</span></div>
+          <div class="brand-sub" id="statusBar">Locked • Open Shift Required</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnHeld">Held (<span id="heldCount">0</span>)</button>
+        <button class="btn" id="btnReprint">Reprint Last</button>
+        <button class="btn" id="btnRecent">Orders / Void</button>
+        <button class="btn btn-warn" id="btnDrawer">Log Drawer Open</button>
+        <a class="btn btn-cyan" href="/kds" target="_blank">KDS</a>
+        <a class="btn" href="/admin">Manager / Close Shift</a>
+        <button class="btn btn-danger" id="btnLock">Lock</button>
+      </div>
+    </header>
+
+    <div class="pos-layout">
+      <section class="menu-pane">
+        <div class="cat-bar" id="catBar"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <aside class="ticket-pane">
+        <div class="channel-bar" id="channelBar">
+          <button class="chan-btn active" data-channel="in_store">IN-STORE</button>
+          <button class="chan-btn" data-channel="curbside">CURBSIDE</button>
+          <button class="chan-btn" data-channel="talabat">TALABAT</button>
+          <button class="chan-btn" data-channel="snoonu">SNOONU</button>
+        </div>
+
+        <div class="ticket-list" id="ticketList">
+          <div class="ticket-empty">Tap items on the left to start an order</div>
+        </div>
+
+        <div class="discount-bar" id="discountBar">
+          <button class="disc-btn active" data-disc="none">No Disc</button>
+          <button class="disc-btn" data-disc="qsc_15">QSC 15%</button>
+          <button class="disc-btn" data-disc="bounce_50">Bounce 50%</button>
+          <button class="disc-btn" data-disc="custom_pct">Custom %</button>
+        </div>
+
+        <input class="field" id="orderNote" placeholder="Order note (car plate, allergies, etc.)" style="margin-bottom:10px;" />
+
+        <div class="totals-box">
+          <div class="tot-line"><span>Subtotal</span><span id="lblSubtotal">QAR 0.00</span></div>
+          <div class="tot-line"><span>Discount</span><span id="lblDiscount">QAR 0.00</span></div>
+          <div class="tot-line"><span>VAT (0%)</span><span>QAR 0.00</span></div>
+          <div class="tot-line tot-grand"><span>TOTAL</span><span id="lblTotal">QAR 0.00</span></div>
+        </div>
+
+        <div class="checkout-bar">
+          <button class="btn pay-btn" id="btnHoldOrder">HOLD</button>
+          <button class="btn btn-ok pay-btn" id="btnPayCash">CASH</button>
+          <button class="btn btn-primary pay-btn" id="btnPayCard">CARD</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 80mm Silent Thermal Print Area -->
+  <div id="printArea"></div>
+
+  <!-- PIN Login Modal -->
+  <div class="modal-backdrop show" id="pinModal">
+    <div class="modal">
+      <h2 id="pinTitle">Enter Staff PIN</h2>
+      <div class="pin-display" id="pinDisplay">____</div>
+      <div class="pin-pad" id="pinPad"></div>
+      <div id="pinHint" style="color:var(--muted);font-size:12px;margin-top:10px;text-align:center;">
+        Default Cashier: 1111 • Manager: 9999
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Shift Modal -->
+  <div class="modal-backdrop" id="shiftModal">
+    <div class="modal">
+      <h2>Open Cashier Shift</h2>
+      <p style="color:var(--muted);font-size:14px;">Enter opening cash float inside the drawer (QAR):</p>
+      <input class="field" id="openingCashInput" type="number" step="0.5" value="500" />
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn btn-ok" id="btnConfirmOpenShift" style="flex:1;">Open Shift</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modifiers Modal -->
+  <div class="modal-backdrop" id="modModal">
+    <div class="modal">
+      <h2 id="modItemTitle">Customize Item</h2>
+      <div id="modGroups"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn" id="btnModCancel" style="flex:1;">Cancel</button>
+        <button class="btn btn-primary" id="btnModConfirm" style="flex:2;">Add to Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cash Tender Modal -->
+  <div class="modal-backdrop" id="cashModal">
+    <div class="modal">
+      <h2>Cash Payment</h2>
+      <div style="font-size:24px;font-weight:900;color:#34d399;margin-bottom:10px;" id="cashTotalDue">Total: QAR 0.00</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;">
+        <button class="btn quick-cash" data-bill="exact">Exact</button>
+        <button class="btn quick-cash" data-bill="10">10</button>
+        <button class="btn quick-cash" data-bill="50">50</button>
+        <button class="btn quick-cash" data-bill="100">100</button>
+        <button class="btn quick-cash" data-bill="200">200</button>
+      </div>
+      <input class="field" id="cashReceivedInput" type="number" step="0.5" placeholder="Cash received (QAR)" />
+      <div id="cashChangeLbl" style="font-size:18px;font-weight:800;margin:10px 0;color:#fbbf24;">Change: QAR 0.00</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="btnCashCancel" style="flex:1;">Cancel</button>
+        <button class="btn btn-ok" id="btnCashConfirm" style="flex:2;">Complete & Print</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Held / Recent Orders Modal -->
+  <div class="modal-backdrop" id="listModal">
+    <div class="modal" style="max-width:660px;">
+      <h2 id="listModalTitle">Orders</h2>
+      <div id="listModalBody"></div>
+      <button class="btn" id="btnListClose" style="width:100%;margin-top:12px;">Close</button>
+    </div>
+  </div>
+
+  <script src="/pos.js"></script>
+</body>
+</html>

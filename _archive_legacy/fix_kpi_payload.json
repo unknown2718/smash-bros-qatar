@@ -1,0 +1,26 @@
+[
+  {
+    "op": "write",
+    "range": "'50k Startup Budget'!A4:G5",
+    "data": [
+      [
+        "TOTAL FIXED LOAN",
+        "",
+        "",
+        "COMMITTED STARTUP CAPEX",
+        "",
+        "LIQUID CASH BUFFER",
+        ""
+      ],
+      [
+        "QAR 50,000",
+        "",
+        "",
+        "QAR 36,530",
+        "",
+        "QAR 13,470",
+        ""
+      ]
+    ]
+  }
+]

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smash Bros Restaurant — Visual Hero & Ingredient Menu Board</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Cairo:wght@700;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #101214;
+      color: #F6F5F2;
+      font-family: 'Montserrat', sans-serif;
+      padding: 30px 40px;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(168, 74, 40, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(59, 109, 129, 0.15) 0%, transparent 40%),
+        linear-gradient(180deg, #14171A 0%, #0D0F11 100%);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #A84A28;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+
+    .brand-logo-img {
+      height: 85px;
+      object-fit: contain;
+    }
+
+    .header-center {
+      text-align: center;
+      background: #181A1D;
+      border: 1px solid #2D353F;
+      padding: 10px 24px;
+      border-radius: 8px;
+    }
+
+    .header-center .tagline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: #A84A28;
+    }
+
+    .header-center .spec {
+      font-size: 12px;
+      color: #CBCFCA;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .loc-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #CBCFCA;
+    }
+
+    .loc-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 14px;
+      background: #1A2228;
+      border: 1px solid #3B6D81;
+      border-radius: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      color: #16CFF2;
+    }
+
+    /* 4-QUADRANT BURGER HERO GRID */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .burger-card {
+      background: #16181B;
+      border: 2px solid #282E36;
+      border-radius: 12px;
+      padding: 24px 28px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .burger-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+    }
+
+    /* CARD THEMES */
+    .card-classic { border-top: 6px solid #A84A28; }
+    .card-truffle { border-top: 6px solid #3B6D81; }
+    .card-cheddar { border-top: 6px solid #E59838; }
+    .card-jalapeno { border-top: 6px solid #38B000; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #252A30;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .burger-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .card-classic .burger-title { color: #A84A28; }
+    .card-truffle .burger-title { color: #16CFF2; }
+    .card-cheddar .burger-title { color: #FFAA33; }
+    .card-jalapeno .burger-title { color: #52B788; }
+
+    .burger-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #858B8D;
+      margin-top: 3px;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .price-meal {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    .price-meal small {
+      font-size: 16px;
+      font-family: 'Montserrat', sans-serif;
+      color: #A84A28;
+      font-weight: 800;
+    }
+
+    .price-sand {
+      font-size: 13px;
+      font-weight: 700;
+      color: #858B8D;
+      margin-top: 2px;
+    }
+
+    /* CONTENT LAYOUT: INGREDIENTS LIST + RAMEKINS */
+    .card-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 18px;
+      background: #111315;
+      border: 1px solid #20242A;
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-classic .section-label { color: #A84A28; }
+    .card-truffle .section-label { color: #16CFF2; }
+    .card-cheddar .section-label { color: #FFAA33; }
+    .card-jalapeno .section-label { color: #52B788; }
+
+    .ingredient-list {
+      list-style: none;
+    }
+
+    .ingredient-list li {
+      font-size: 13px;
+      color: #CBCFCA;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+    }
+
+    .ingredient-list li::before {
+      content: "•";
+      font-size: 18px;
+      color: #A84A28;
+      font-weight: bold;
+    }
+
+    .card-truffle .ingredient-list li::before { color: #16CFF2; }
+    .card-cheddar .ingredient-list li::before { color: #FFAA33; }
+    .card-jalapeno .ingredient-list li::before { color: #52B788; }
+
+    /* RAMEKIN / BOWL SPOTLIGHT BOX */
+    .ramekins-box {
+      border-left: 1px solid #252A30;
+      padding-left: 18px;
+    }
+
+    .ramekin-tag {
+      background: #181B1F;
+      border: 1px solid #2D353F;
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #F6F5F2;
+    }
+
+    .ramekin-tag .bowl-name {
+      font-weight: 700;
+    }
+
+    .ramekin-tag .bowl-type {
+      font-size: 10px;
+      color: #858B8D;
+      text-transform: uppercase;
+    }
+
+    /* BADGES FOOTER */
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #20262D;
+      color: #CBCFCA;
+      border: 1px solid #363E48;
+    }
+
+    .hero-badge.highlight {
+      background: #A84A28;
+      color: #FFFFFF;
+      border-color: #A84A28;
+    }
+
+    .card-truffle .hero-badge.highlight { background: #3B6D81; border-color: #16CFF2; color: #FFF; }
+    .card-cheddar .hero-badge.highlight { background: #E59838; border-color: #FFAA33; color: #14171A; }
+    .card-jalapeno .hero-badge.highlight { background: #2D6A4F; border-color: #52B788; color: #FFF; }
+
+    /* SIDES & SHAKES COMPACT BAR */
+    .extras-bar {
+      background: #16181B;
+      border: 1px solid #282E36;
+      border-radius: 10px;
+      padding: 20px 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .extras-col h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1.5px;
+      color: #FFFFFF;
+      border-bottom: 2px solid #A84A28;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .extras-col h3 span {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      color: #858B8D;
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .extra-item {
+      background: #111315;
+      border: 1px solid #20242A;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .extra-item .name { font-size: 13px; font-weight: 700; color: #F6F5F2; }
+    .extra-item .desc { font-size: 11px; color: #858B8D; margin-top: 2px; }
+    .extra-item .price { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #16CFF2; }
+
+    footer {
+      border-top: 2px solid #252A30;
+      padding-top: 15px;
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #858B8D;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="../packaging/SmashBros_Official_Horizontal_Logo_Master.png" alt="Smash Bros Restaurant" class="brand-logo-img">
+    
+    <div class="header-center">
+      <div class="tagline">★ THE ARTISAN SMASH & INGREDIENT SHOWCASE ★</div>
+      <div class="spec">100% Chilled Fresh Beef (80/20) • Butter Toasted Potato Buns • Smashed to Lacy Perfection</div>
+    </div>
+
+    <div class="header-right">
+      <div class="loc-title">نادي قطر الرياضي — بوابة 4</div>
+      <div class="loc-pill">QSC GATE 4 • DAFNA</div>
+    </div>
+  </header>
+
+  <!-- 4-QUADRANT HERO BURGERS (MATCHING USER REFERENCE) -->
+  <div class="hero-grid">
+
+    <!-- BURGER 1: CLASSIC DOUBLE SMASH (HERO) -->
+    <div class="burger-card card-classic">
+      <div class="card-header">
+        <div>
+          <div class="burger-title">CLASSIC DOUBLE SMASH</div>
+          <div class="burger-ar">سماش برجر كلاسيك دبل</div>
+        </div>
+        <div class="price-box">
+          <div class="price-meal">38 <small>QAR</small></div>
+          <div class="price-sand">Sandwich: 28 QAR</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div>
+          <div class="section-label">★ INGREDIENTS:</div>
+          <ul class="ingredient-list">
+            <li>100% Chilled Beef (Twin 75g Patties)</li>
+            <li>Double American Cheese Melt</li>
+            <li>House Smash Sauce (Secret Recipe)</li>
+            <li>Diced Sour Dill Pickles</li>
+            <li>Caramelized Grilled Onions</li>
+            <li>Toasted Golden Potato Bun</li>
+          </ul>
+        </div>
+        <div class="ramekins-box">
+          <div class="section-label">🥣 FRESH RAMEKINS:</div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">House Smash Sauce</span>
+            <span class="bowl-type">Signature Dip</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Sliced Dill Pickles</span>
+            <span class="bowl-type">Sour Crunch</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Grilled Sweet Onions</span>
+            <span class="bowl-type">Slow Griddle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="hero-badge highlight">BESTSELLER • 150G BEEF</span>
+        <span class="hero-badge">LACY CRISP SEAR</span>
+        <span class="hero-badge">POTATO BUN</span>
+      </div>
+    </div>
+
+    <!-- BURGER 2: TRUFFLE MUSHROOM SMASH -->
+    <div class="burger-card card-truffle">
+      <div class="card-header">
+        <div>
+          <div class="burger-title">TRUFFLE MUSHROOM SMASH</div>
+          <div class="burger-ar">ترافل مشروم سماش برجر</div>
+        </div>
+        <div class="price-box">
+          <div class="price-meal">46 <small>QAR</small></div>
+          <div class="price-sand">Sandwich: 36 QAR</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div>
+          <div class="section-label">★ INGREDIENTS:</div>
+          <ul class="ingredient-list">
+            <li>100% Chilled Beef (Twin 75g Patties)</li>
+            <li>Chestnut Mushroom Duxelles</li>
+            <li>Sautéed Fresh Button Mushrooms</li>
+            <li>Melting Aged Kaşar / Swiss Cheese</li>
+            <li>Chef Black Truffle Mayo</li>
+            <li>Toasted Golden Potato Bun</li>
+          </ul>
+        </div>
+        <div class="ramekins-box">
+          <div class="section-label">🥣 FRESH RAMEKINS:</div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Black Truffle Mayo</span>
+            <span class="bowl-type">Artisan Drizzle</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Garlic Butter Duxelles</span>
+            <span class="bowl-type">Simmered</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Sautéed Mushrooms</span>
+            <span class="bowl-type">Fresh Sliced</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="hero-badge highlight">CHEF GOURMET HERO</span>
+        <span class="hero-badge">EARTHY & RICH</span>
+        <span class="hero-badge">AGED CHEESE</span>
+      </div>
+    </div>
+
+    <!-- BURGER 3: SMOKY CHEDDAR & ONION -->
+    <div class="burger-card card-cheddar">
+      <div class="card-header">
+        <div>
+          <div class="burger-title">SMOKY CHEDDAR & ONION</div>
+          <div class="burger-ar">سموكي شيدر أونيون سماش</div>
+        </div>
+        <div class="price-box">
+          <div class="price-meal">42 <small>QAR</small></div>
+          <div class="price-sand">Sandwich: 32 QAR</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div>
+          <div class="section-label">★ INGREDIENTS:</div>
+          <ul class="ingredient-list">
+            <li>100% Chilled Beef (Twin 75g Patties)</li>
+            <li>Warm House Cheddar Cheese Sauce</li>
+            <li>Double Aged Cheddar Slices</li>
+            <li>Crunchy Crispy Fried Onion Strings</li>
+            <li>Dark Caramelized Sweet Onions</li>
+            <li>Smoky BBQ Glaze & Potato Bun</li>
+          </ul>
+        </div>
+        <div class="ramekins-box">
+          <div class="section-label">🥣 FRESH RAMEKINS:</div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Warm Cheddar Sauce</span>
+            <span class="bowl-type">Velvety Melt</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Crispy Fried Onions</span>
+            <span class="bowl-type">Golden Crunch</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Smoky BBQ Glaze</span>
+            <span class="bowl-type">Hickory Sweet</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="hero-badge highlight">LOADED CHEDDAR BEAST</span>
+        <span class="hero-badge">DUAL ONION TEXTURE</span>
+        <span class="hero-badge">MELTING CHEESE</span>
+      </div>
+    </div>
+
+    <!-- BURGER 4: JALAPEÑO POPPER SMASH -->
+    <div class="burger-card card-jalapeno">
+      <div class="card-header">
+        <div>
+          <div class="burger-title">JALAPEÑO POPPER SMASH</div>
+          <div class="burger-ar">هالبينو بوبر سماش برجر</div>
+        </div>
+        <div class="price-box">
+          <div class="price-meal">44 <small>QAR</small></div>
+          <div class="price-sand">Sandwich: 34 QAR</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div>
+          <div class="section-label">★ INGREDIENTS:</div>
+          <ul class="ingredient-list">
+            <li>100% Chilled Beef (Twin 75g Patties)</li>
+            <li>Fire-Roasted & Sliced Jalapeños</li>
+            <li>Whipped Cream Cheese Melt</li>
+            <li>Melted Sharp Cheddar Cheese</li>
+            <li>Crispy Seared Beef Bacon Strips</li>
+            <li>Spicy House Ranch & Potato Bun</li>
+          </ul>
+        </div>
+        <div class="ramekins-box">
+          <div class="section-label">🥣 FRESH RAMEKINS:</div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Whipped Cream Cheese</span>
+            <span class="bowl-type">Cooling Melt</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Sliced Jalapeño Rings</span>
+            <span class="bowl-type">Fiery Heat</span>
+          </div>
+          <div class="ramekin-tag">
+            <span class="bowl-name">Crispy Beef Bacon</span>
+            <span class="bowl-type">Smoked Crunch</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="hero-badge highlight">FIERY & CRISPY</span>
+        <span class="hero-badge">CREAM CHEESE POP</span>
+        <span class="hero-badge">BEEF BACON</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDES & SHAKES QUICK ADD-ON -->
+  <div class="extras-bar">
+    <div class="extras-col">
+      <h3>SIGNATURE SIDES <span>المقبلات</span></h3>
+      <div class="extras-grid">
+        <div class="extra-item">
+          <div><div class="name">CRINKLE FRIES (180g)</div><div class="desc">House seasoned salt</div></div>
+          <div class="price">10 QAR</div>
+        </div>
+        <div class="extra-item">
+          <div><div class="name">DIRTY LOADED FRIES</div><div class="desc">Cheddar, beef, jalapenos</div></div>
+          <div class="price">24 QAR</div>
+        </div>
+        <div class="extra-item">
+          <div><div class="name">MAC & CHEESE BALLS</div><div class="desc">4 panko cheddar bites</div></div>
+          <div class="price">18 QAR</div>
+        </div>
+        <div class="extra-item">
+          <div><div class="name">ONION RINGS (8 pcs)</div><div class="desc">Soda-battered crunch</div></div>
+          <div class="price">14 QAR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="extras-col">
+      <h3>SHAKES & DRINKS <span>المشروبات</span></h3>
+      <div class="extras-grid">
+        <div class="extra-item">
+          <div><div class="name">BANANA BROWNIE SHAKE</div><div class="desc">Banana + baked brownie</div></div>
+          <div class="price">22 QAR</div>
+        </div>
+        <div class="extra-item">
+          <div><div class="name">REAL STRAWBERRY SHAKE</div><div class="desc">Whole fruit + cream swirl</div></div>
+          <div class="price">20 QAR</div>
+        </div>
+        <div class="extra-item">
+          <div><div class="name">CHOCOLATE MILKSHAKE</div><div class="desc">Dark cocoa + fudge drizzle</div></div>
+          <div class="price">18 QAR</div>
+        </div>
+        <div class="extra-item">
+          <div><div class="name">CITRUS CRAFT LEMONADE</div><div class="desc">Squeezed lemon & mint</div></div>
+          <div class="price">12 QAR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>🚗 Curbside Car Service Available at Qatar Sports Club Gate 4</div>
+    <div>★ MEALS INCLUDE SEASONED CRINKLE FRIES (180G) + COLD SOFT DRINK CAN (330ML) ★</div>
+    <div>🛵 Order Online via Talabat & Snoonu</div>
+  </footer>
+
+</body>
+</html>

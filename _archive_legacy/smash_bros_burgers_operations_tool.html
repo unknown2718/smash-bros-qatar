@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smash Bros Burgers - Operations & Inventory Command</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#0B0F17',
+                        brandCard: '#151C2C',
+                        brandNeonRed: '#FF3333',
+                        brandNeonBlue: '#00E5FF',
+                        brandOrange: '#FF7A00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0B0F17; color: #F3F4F6; }
+        .neon-border-blue { box-shadow: 0 0 15px rgba(0, 229, 255, 0.25); border: 1px solid rgba(0, 229, 255, 0.4); }
+        .neon-border-red { box-shadow: 0 0 15px rgba(255, 51, 51, 0.25); border: 1px solid rgba(255, 51, 51, 0.4); }
+        .neon-glow-text { text-shadow: 0 0 10px rgba(255, 122, 0, 0.6); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-brandNeonBlue selection:text-black">
+
+    <header class="bg-brandCard border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brandNeonRed text-white p-2 rounded-xl font-display text-xl tracking-wider shadow-lg">SB</div>
+                <div>
+                    <h1 class="font-display text-2xl tracking-wider uppercase text-white neon-glow-text">Smash Bros <span class="text-brandNeonBlue">Burgers</span></h1>
+                    <p class="text-xs text-gray-400">Qatar Sports Club Atelier • Operations & Inventory Command</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 mt-2 sm:mt-0">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800">
+                    <span class="w-2 h-2 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Live Sync Active
+                </span>
+                <a href="https://docs.google.com/spreadsheets/d/1xVbDvJsTHylRVoJtb7pOvFQjX21weTqik2NXsYO2h5I/edit" target="_blank" class="bg-brandNeonBlue text-black font-semibold px-4 py-2 rounded-xl text-xs hover:bg-cyan-300 transition shadow-md flex items-center">
+                    <i class="fa-solid fa-file-excel mr-1.5"></i> Open Master Sheet
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+
+        <!-- Metrics Overview Bar -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-brandCard p-5 rounded-2xl neon-border-blue flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                    <span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Target Food Cost</span>
+                    <i class="fa-solid fa-bullseye text-brandNeonBlue"></i>
+                </div>
+                <div class="mt-4 flex items-baseline">
+                    <span class="text-3xl font-display font-bold text-white">30.0%</span>
+                    <span class="ml-2 text-xs text-emerald-400 font-medium">Strict Margin Guard</span>
+                </div>
+                <div class="mt-2 text-xs text-gray-400">Optimal Range: 28% - 31%</div>
+            </div>
+
+            <div class="bg-brandCard p-5 rounded-2xl neon-border-red flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                    <span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Low Stock Alerts</span>
+                    <i class="fa-solid fa-triangle-exclamation text-brandNeonRed"></i>
+                </div>
+                <div class="mt-4 flex items-baseline">
+                    <span id="metricLowStockCount" class="text-3xl font-display font-bold text-brandNeonRed">7</span>
+                    <span class="ml-2 text-xs text-gray-400 font-medium">Items below par</span>
+                </div>
+                <div class="mt-2 text-xs text-brandNeonRed">Action required today</div>
+            </div>
+
+            <div class="bg-brandCard p-5 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                    <span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Monthly Fixed Overhead</span>
+                    <i class="fa-solid fa-building-shield text-brandOrange"></i>
+                </div>
+                <div class="mt-4 flex items-baseline">
+                    <span class="text-3xl font-display font-bold text-white">12,300</span>
+                    <span class="ml-2 text-xs text-gray-400 font-medium">QAR / mo</span>
+                </div>
+                <div class="mt-2 text-xs text-gray-400">Rent + Loan + Utilities</div>
+            </div>
+
+            <div class="bg-brandCard p-5 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                    <span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Active Menu Items</span>
+                    <i class="fa-solid fa-burger text-amber-500"></i>
+                </div>
+                <div class="mt-4 flex items-baseline">
+                    <span class="text-3xl font-display font-bold text-white">8</span>
+                    <span class="ml-2 text-xs text-emerald-400 font-medium">Fully Costed</span>
+                </div>
+                <div class="mt-2 text-xs text-gray-400">Updated to Doha Supplier Rates</div>
+            </div>
+        </section>
+
+        <div class="flex border-b border-gray-800 space-x-6 overflow-x-auto">
+            <button onclick="switchTab('inventory')" id="btn-inventory" class="tab-btn pb-3 text-sm font-semibold text-brandNeonBlue border-b-2 border-brandNeonBlue flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-boxes-stacked"></i> <span>Inventory & Suppliers</span>
+            </button>
+            <button onclick="switchTab('menu')" id="btn-menu" class="tab-btn pb-3 text-sm font-semibold text-gray-400 hover:text-white border-b-2 border-transparent flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-calculator"></i> <span>Menu Pricing & Margins</span>
+            </button>
+            <button onclick="switchTab('prep')" id="btn-prep" class="tab-btn pb-3 text-sm font-semibold text-gray-400 hover:text-white border-b-2 border-transparent flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-clipboard-list"></i> <span>Daily Prep & Par Check</span>
+            </button>
+        </div>
+
+        <div id="tab-inventory" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-brandCard p-4 rounded-2xl border border-gray-800">
+                <div>
+                    <h2 class="font-display text-xl tracking-wide text-white">Supplier & Stock Control</h2>
+                    <p class="text-xs text-gray-400">Track stock levels, units, and supplier contacts in Doha for instant reordering.</p>
+                </div>
+                <button onclick="openAddInventoryModal()" class="bg-brandNeonBlue text-black font-semibold px-4 py-2.5 rounded-xl text-xs hover:bg-cyan-300 transition shadow flex items-center">
+                    <i class="fa-solid fa-plus mr-1.5"></i> Add New Ingredient
+                </button>
+            </div>
+
+            <div class="bg-brandCard rounded-2xl border border-gray-800 overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-900/80 text-gray-400 text-xs uppercase tracking-wider border-b border-gray-800 font-display">
+                                <th class="p-4">Ingredient Name</th>
+                                <th class="p-4">Current Stock</th>
+                                <th class="p-4">Par Level</th>
+                                <th class="p-4">Unit</th>
+                                <th class="p-4">Cost / Unit (QAR)</th>
+                                <th class="p-4">Preferred Supplier</th>
+                                <th class="p-4">Supplier Contact</th>
+                                <th class="p-4 text-center">Status / Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody" class="divide-y divide-gray-800/60 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-menu" class="tab-content space-y-6 hidden">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-brandCard p-4 rounded-2xl border border-gray-800">
+                <div>
+                    <h2 class="font-display text-xl tracking-wide text-white">Menu Engineering & Food Cost Guard</h2>
+                    <p class="text-xs text-gray-400">Ensure every burger maintains your strict 30% food cost target with automated gross margin calculations.</p>
+                </div>
+                <div class="text-xs bg-gray-900 px-3 py-2 rounded-xl border border-gray-800 text-gray-300">
+                    Target Food Cost: <span class="text-brandNeonBlue font-bold">30.0%</span>
+                </div>
+            </div>
+
+            <div class="bg-brandCard rounded-2xl border border-gray-800 overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-900/80 text-gray-400 text-xs uppercase tracking-wider border-b border-gray-800 font-display">
+                                <th class="p-4">Burger Item</th>
+                                <th class="p-4">Base Meat (g)</th>
+                                <th class="p-4">Total COGS (QAR)</th>
+                                <th class="p-4">Menu Price (QAR)</th>
+                                <th class="p-4">Food Cost %</th>
+                                <th class="p-4">Gross Margin %</th>
+                                <th class="p-4">Status & Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menuTableBody" class="divide-y divide-gray-800/60 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-prep" class="tab-content space-y-6 hidden">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-brandCard p-4 rounded-2xl border border-gray-800">
+                <div>
+                    <h2 class="font-display text-xl tracking-wide text-white">Daily Prep & Sub-Recipe Par Checklist</h2>
+                    <p class="text-xs text-gray-400">House-made sauces, marinades, and station checklist for your evening rush with Abdullah.</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="resetPrepChecklist()" class="bg-gray-800 text-gray-300 px-3 py-2 rounded-xl text-xs hover:bg-gray-700 transition">Reset Statuses</button>
+                </div>
+            </div>
+
+            <div class="bg-brandCard rounded-2xl border border-gray-800 overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-900/80 text-gray-400 text-xs uppercase tracking-wider border-b border-gray-800 font-display">
+                                <th class="p-4">Prep Item / Sub-Recipe</th>
+                                <th class="p-4">Category</th>
+                                <th class="p-4">Closing Stock</th>
+                                <th class="p-4">Daily Par Level</th>
+                                <th class="p-4">Prep Needed</th>
+                                <th class="p-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prepTableBody" class="divide-y divide-gray-800/60 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="addInventoryModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-brandCard border border-gray-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center">
+                <h3 class="font-display text-lg text-white">Add New Ingredient / Supply</h3>
+                <button onclick="closeAddInventoryModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-gray-400 mb-1">Ingredient Name</label>
+                    <input type="text" id="newIngName" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brandNeonBlue" placeholder="e.g. Brioche Buns">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-gray-400 mb-1">Current Stock</label>
+                        <input type="number" id="newIngStock" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brandNeonBlue" placeholder="50">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Par Level</label>
+                        <input type="number" id="newIngPar" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brandNeonBlue" placeholder="100">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-gray-400 mb-1">Unit</label>
+                        <select id="newIngUnit" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brandNeonBlue">
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                            <option value="L">L</option>
+                            <option value="ml">ml</option>
+                            <option value="pcs">pcs</option>
+                            <option value="jar">jar</option>
+                            <option value="tub">tub</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Cost per Unit (QAR)</label>
+                        <input type="number" step="0.5" id="newIngCost" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brandNeonBlue" placeholder="25.0">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-1">Preferred Supplier in Doha</label>
+                    <input type="text" id="newIngSupplier" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brandNeonBlue" placeholder="e.g. Lulu Hypermarket">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-1">Supplier Contact Phone</label>
+                    <input type="text" id="newIngContact" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brandNeonBlue" placeholder="+974 4400 0000">
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeAddInventoryModal()" class="bg-gray-800 text-gray-300 px-4 py-2 rounded-xl hover:bg-gray-700 transition">Cancel</button>
+                <button onclick="saveNewIngredient()" class="bg-brandNeonBlue text-black font-semibold px-4 py-2 rounded-xl hover:bg-cyan-300 transition">Save Ingredient</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Data
+        let inventoryData = [
+            { id: 1, name: "Prime Beef", stock: 12.0, par: 15.0, unit: "kg", cost: 45.0, supplier: "Central Meat Market Doha", contact: "+974 4400 1122" },
+            { id: 2, name: "Potato Buns", stock: 80, par: 150, unit: "pcs", cost: 2.5, supplier: "Greenland Foodstuff", contact: "+974 4488 3344" },
+            { id: 3, name: "Cheddar Cheese", stock: 5.0, par: 10.0, unit: "kg", cost: 50.0, supplier: "Lulu Hypermarket", contact: "+974 4466 5566" },
+            { id: 4, name: "Truffle Paste", stock: 2, par: 4, unit: "jar", cost: 120.0, supplier: "Gourmet Specialty GCC", contact: "+974 4499 7788" },
+            { id: 5, name: "Gochujang Paste", stock: 3, par: 5, unit: "tub", cost: 40.0, supplier: "Asian House Supermarket", contact: "+974 4433 2211" },
+            { id: 6, name: "Mayo", stock: 18.0, par: 25.0, unit: "kg", cost: 12.0, supplier: "Hotpack / Greenland Wholesalers", contact: "+974 4488 3344" },
+            { id: 7, name: "Potatoes for Fries", stock: 25.0, par: 50.0, unit: "kg", cost: 5.0, supplier: "Central Fruit & Veg Market", contact: "+974 4411 9900" }
+        ];
+
+        let menuData = [
+            { name: "Classic Burger", meat: 150, cogs: 10.0, price: 35.0, targetFC: 0.30 },
+            { name: "Cheese Burger", meat: 170, cogs: 11.5, price: 38.0, targetFC: 0.30 },
+            { name: "Cheddar Burger", meat: 190, cogs: 14.0, price: 42.0, targetFC: 0.30 },
+            { name: "Truffle Mushroom Burger", meat: 200, cogs: 16.5, price: 55.0, targetFC: 0.30 },
+            { name: "Pöç Burger", meat: 220, cogs: 19.5, price: 60.0, targetFC: 0.30 },
+            { name: "Tropik Burger", meat: 180, cogs: 15.5, price: 45.0, targetFC: 0.30 },
+            { name: "Konya Küflü Burger", meat: 190, cogs: 17.5, price: 50.0, targetFC: 0.30 },
+            { name: "Prime Chicken Burger", meat: 160, cogs: 12.0, price: 39.0, targetFC: 0.30 }
+        ];
+
+        let prepData = [
+            { name: "Burger Sos", category: "Sauce", stock: 1.5, par: 4.0, unit: "kg", status: "Pending" },
+            { name: "Trüflü Mayonez", category: "Sauce", stock: 0.8, par: 2.5, unit: "kg", status: "Pending" },
+            { name: "Gochujang Mayonez", category: "Sauce", stock: 1.0, par: 3.0, unit: "kg", status: "Done" },
+            { name: "Cheddar Sos", category: "Sauce", stock: 2.0, par: 5.0, unit: "kg", status: "Pending" },
+            { name: "Salatalık Relish", category: "Topping", stock: 0.5, par: 1.5, unit: "kg", status: "Pending" },
+            { name: "Truffle Duxelles", category: "Topping", stock: 0.3, par: 1.0, unit: "kg", status: "Pending" },
+            { name: "Beef Patty Balls (Portions)", category: "Protein", stock: 45, par: 120, unit: "pcs", status: "Pending" },
+            { name: "Chicken Marinade", category: "Protein", stock: 2.0, par: 6.0, unit: "kg", status: "Done" }
+        ];
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-brandNeonBlue', 'border-brandNeonBlue');
+                btn.classList.add('text-gray-400', 'border-transparent');
+            });
+            
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-gray-400', 'border-transparent');
+            activeBtn.classList.add('text-brandNeonBlue', 'border-brandNeonBlue');
+        }
+
+        // Render Inventory Table with Unit Dropdowns and Supplier Reorder Info
+        function renderInventory() {
+            const tbody = document.getElementById('inventoryTableBody');
+            tbody.innerHTML = '';
+            let lowCount = 0;
+
+            inventoryData.forEach((item, index) => {
+                const isLow = item.stock <= item.par;
+                if (isLow) lowCount++;
+
+                const row = document.createElement('tr');
+                row.className = isLow ? 'bg-red-950/20 hover:bg-red-950/30 transition' : 'hover:bg-gray-900/40 transition';
+                
+                row.innerHTML = `
+                    <td class="p-4 font-semibold text-white">${item.name}</td>
+                    <td class="p-4">
+                        <input type="number" step="0.1" value="${item.stock}" onchange="updateStock(${index}, this.value)" class="w-20 bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white text-xs focus:outline-none focus:border-brandNeonBlue">
+                    </td>
+                    <td class="p-4 text-gray-300">${item.par}</td>
+                    <td class="p-4">
+                        <select onchange="updateUnit(${index}, this.value)" class="bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-brandNeonBlue">
+                            <option value="kg" ${item.unit === 'kg' ? 'selected' : ''}>kg</option>
+                            <option value="g" ${item.unit === 'g' ? 'selected' : ''}>g</option>
+                            <option value="L" ${item.unit === 'L' ? 'selected' : ''}>L</option>
+                            <option value="ml" ${item.unit === 'ml' ? 'selected' : ''}>ml</option>
+                            <option value="pcs" ${item.unit === 'pcs' ? 'selected' : ''}>pcs</option>
+                            <option value="jar" ${item.unit === 'jar' ? 'selected' : ''}>jar</option>
+                            <option value="tub" ${item.unit === 'tub' ? 'selected' : ''}>tub</option>
+                        </select>
+                    </td>
+                    <td class="p-4 text-gray-300">QAR ${item.cost.toFixed(2)}</td>
+                    <td class="p-4 text-cyan-400 font-medium">${item.supplier}</td>
+                    <td class="p-4 text-gray-300 font-mono text-xs"><i class="fa-solid fa-phone text-emerald-400 mr-1"></i>${item.contact}</td>
+                    <td class="p-4 text-center">
+                        ${isLow ? 
+                            `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-950 text-red-400 border border-red-800 animate-pulse">REORDER</span>` : 
+                            `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800">HEALTHY</span>`
+                        }
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('metricLowStockCount').innerText = lowCount;
+        }
+
+        function updateStock(index, val) {
+            inventoryData[index].stock = parseFloat(val) || 0;
+            renderInventory();
+        }
+
+        function updateUnit(index, val) {
+            inventoryData[index].unit = val;
+            renderInventory();
+        }
+
+        // Render Menu Engineering & Margin Table
+        function renderMenu() {
+            const tbody = document.getElementById('menuTableBody');
+            tbody.innerHTML = '';
+
+            menuData.forEach((item) => {
+                const actualFC = (item.cogs / item.price) * 100;
+                const grossMargin = 100 - actualFC;
+                const targetPrice = item.cogs / item.targetFC;
+                const isHighFC = actualFC > 32.0;
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-900/40 transition';
+                
+                row.innerHTML = `
+                    <td class="p-4 font-semibold text-white">${item.name}</td>
+                    <td class="p-4 text-gray-300">${item.meat} g</td>
+                    <td class="p-4 text-gray-300">QAR ${item.cogs.toFixed(2)}</td>
+                    <td class="p-4">
+                        <input type="number" step="1" value="${item.price}" onchange="updateMenuPrice('${item.name}', this.value)" class="w-20 bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white text-xs focus:outline-none focus:border-brandNeonBlue font-bold text-brandNeonBlue">
+                    </td>
+                    <td class="p-4 font-mono font-semibold ${isHighFC ? 'text-red-400' : 'text-emerald-400'}">${actualFC.toFixed(1)}%</td>
+                    <td class="p-4 font-mono text-gray-300">${grossMargin.toFixed(1)}%</td>
+                    <td class="p-4">
+                        ${isHighFC ? 
+                            `<span class="text-xs text-amber-400 bg-amber-950/40 border border-amber-800/60 px-2.5 py-1 rounded-lg">⚠️ Rec. Price: QAR ${targetPrice.toFixed(1)}</span>` : 
+                            `<span class="text-xs text-emerald-400 bg-emerald-950/40 border border-emerald-800/60 px-2.5 py-1 rounded-lg">✅ Optimal Margin</span>`
+                        }
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateMenuPrice(name, val) {
+            const item = menuData.find(m => m.name === name);
+            if (item) {
+                item.price = parseFloat(val) || item.price;
+                renderMenu();
+            }
+        }
+
+        // Render Daily Prep & Par Checklist
+        function renderPrep() {
+            const tbody = document.getElementById('prepTableBody');
+            tbody.innerHTML = '';
+
+            prepData.forEach((item, index) => {
+                const prepNeeded = Math.max(0, item.par - item.stock);
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-900/40 transition';
+
+                row.innerHTML = `
+                    <td class="p-4 font-semibold text-white">${item.name}</td>
+                    <td class="p-4 text-xs text-gray-400 uppercase">${item.category}</td>
+                    <td class="p-4">
+                        <input type="number" step="0.1" value="${item.stock}" onchange="updatePrepStock(${index}, this.value)" class="w-20 bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white text-xs focus:outline-none focus:border-brandNeonBlue"> ${item.unit}
+                    </td>
+                    <td class="p-4 text-gray-300">${item.par} ${item.unit}</td>
+                    <td class="p-4 font-bold text-brandOrange">${prepNeeded.toFixed(1)} ${item.unit}</td>
+                    <td class="p-4 text-center">
+                        <select onchange="updatePrepStatus(${index}, this.value)" class="bg-gray-900 border ${item.status === 'Done' ? 'border-emerald-600 text-emerald-400' : 'border-amber-600 text-amber-400'} rounded-lg px-3 py-1 text-xs font-semibold focus:outline-none">
+                            <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Done" ${item.status === 'Done' ? 'selected' : ''}>Done</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updatePrepStock(index, val) {
+            prepData[index].stock = parseFloat(val) || 0;
+            renderPrep();
+        }
+
+        function updatePrepStatus(index, val) {
+            prepData[index].status = val;
+            renderPrep();
+        }
+
+        function resetPrepChecklist() {
+            prepData.forEach(p => p.status = 'Pending');
+            renderPrep();
+        }
+
+        // Modal Controls
+        function openAddInventoryModal() {
+            document.getElementById('addInventoryModal').classList.remove('hidden');
+        }
+
+        function closeAddInventoryModal() {
+            document.getElementById('addInventoryModal').classList.add('hidden');
+        }
+
+        function saveNewIngredient() {
+            const name = document.getElementById('newIngName').value.trim();
+            const stock = parseFloat(document.getElementById('newIngStock').value) || 0;
+            const par = parseFloat(document.getElementById('newIngPar').value) || 0;
+            const unit = document.getElementById('newIngUnit').value;
+            const cost = parseFloat(document.getElementById('newIngCost').value) || 0;
+            const supplier = document.getElementById('newIngSupplier').value.trim() || 'General Supplier';
+            const contact = document.getElementById('newIngContact').value.trim() || '+974 4400 0000';
+
+            if (!name) {
+                alert('Please enter an ingredient name.');
+                return;
+            }
+
+            inventoryData.push({ id: inventoryData.length + 1, name, stock, par, unit, cost, supplier, contact });
+            closeAddInventoryModal();
+            renderInventory();
+        }
+
+        // Initial Load
+        window.onload = function() {
+            renderInventory();
+            renderMenu();
+            renderPrep();
+        };
+    </script>
+</body>
+</html>

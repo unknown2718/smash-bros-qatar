@@ -1,0 +1,8 @@
+{
+  "name": "Smash Bros Owner Monitor",
+  "short_name": "SB Owner",
+  "start_url": "/owner",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#a84a28"
+}

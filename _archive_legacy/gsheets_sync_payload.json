@@ -1,0 +1,1891 @@
+[
+  {
+    "op": "clear",
+    "range": "'Recipe Costing'!A1:G200"
+  },
+  {
+    "op": "write",
+    "range": "'Recipe Costing'!A1",
+    "data": [
+      [
+        "SMASH BROS RESTAURANT — GOURMET MASTER RECIPE COSTING (COGS)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Engineered from Chef Formulation Manual: Single & Double Burgers, 4 Sides, 3 Shakes & Craft Drinks (Doha Wholesale Pricing)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SECTION A: WHOLESALE INGREDIENT COST MASTER (DOHA B2B SUPPLIERS)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Item Code",
+        "Ingredient Name",
+        "Chef Manual Ref / Spec",
+        "Wholesale Bulk Pack",
+        "Pack Cost (QAR)",
+        "Yield Unit",
+        "Unit Cost (QAR)"
+      ],
+      [
+        "ING-01",
+        "80/20 Chilled Beef Chuck/Brisket",
+        "Fresh minced beef blend",
+        "10 kg Box",
+        320,
+        "1 Gram (g)",
+        "=E6/10000"
+      ],
+      [
+        "ING-02",
+        "Fresh Chicken Thigh Fillet",
+        "Aptal Solution brined (p.8)",
+        "5 kg Pack",
+        110,
+        "1 Gram (g)",
+        "=E7/5000"
+      ],
+      [
+        "ING-03",
+        "Gourmet Potato Bun / Brioche",
+        "Americana / Martin's",
+        "Pack of 48 buns",
+        86.4,
+        "1 Bun",
+        "=E8/48"
+      ],
+      [
+        "ING-04",
+        "Real Melt American Cheese",
+        "Kerrymaid / Arla Pro",
+        "Block 84 Slices",
+        35.28,
+        "1 Slice",
+        "=E9/84"
+      ],
+      [
+        "ING-05",
+        "Kaşar / Mozzarella Melting Cheese",
+        "Blocks for Burgers & Mac",
+        "2.5 kg Block",
+        70,
+        "1 Gram (g)",
+        "=E10/2500"
+      ],
+      [
+        "ING-06",
+        "House Smash Burger Sauce",
+        "Batch with relish/dijon (p.5)",
+        "2.5 kg Batch",
+        42,
+        "1 Gram (g)",
+        "=E11/2500"
+      ],
+      [
+        "ING-07",
+        "Truffle Paste / Truffle Mayo",
+        "Trüflü Mayonez (p.1)",
+        "1 kg Batch",
+        65,
+        "1 Gram (g)",
+        "=E12/1000"
+      ],
+      [
+        "ING-08",
+        "Mushroom Duxelles & Sauté",
+        "Duxelles & Mantar Sote (p.1,2)",
+        "1 kg Batch",
+        55,
+        "1 Gram (g)",
+        "=E13/1000"
+      ],
+      [
+        "ING-09",
+        "In-House Warm Cheddar Sauce",
+        "Roux, cheddar & milk (p.10)",
+        "2 Liter Batch",
+        36,
+        "1 Gram (g)",
+        "=E14/2000"
+      ],
+      [
+        "ING-10",
+        "Gochujang Korean Chili Glaze/Mayo",
+        "Gochujang Salça & Mayo (p.3,7)",
+        "2 kg Batch",
+        44,
+        "1 Gram (g)",
+        "=E15/2000"
+      ],
+      [
+        "ING-11",
+        "Caramelized / Sautéed Onions",
+        "Karamelize Soğan (p.7)",
+        "3 kg Batch",
+        18,
+        "1 Gram (g)",
+        "=E16/3000"
+      ],
+      [
+        "ING-12",
+        "Crispy Fried Onions (Panko)",
+        "Crispy topping / Onion rings",
+        "1 kg Bag",
+        24,
+        "1 Gram (g)",
+        "=E17/1000"
+      ],
+      [
+        "ING-13",
+        "Pickled Purple Cabbage & Onion Slaw",
+        "Mor lahana turşu salata (p.23)",
+        "2 kg Batch",
+        16,
+        "1 Gram (g)",
+        "=E18/2000"
+      ],
+      [
+        "ING-14",
+        "Pickles & Cucumber Relish",
+        "Salatalık Relish (p.6)",
+        "2 kg Jar",
+        18,
+        "1 Gram (g)",
+        "=E19/2000"
+      ],
+      [
+        "ING-15",
+        "Beef Tallow / Butter (Toasting)",
+        "Pure butter / tallow glaze",
+        "5 kg Tub",
+        95,
+        "1 Gram (g)",
+        "=E20/5000"
+      ],
+      [
+        "ING-16",
+        "Crinkle-Cut Fries (Frozen)",
+        "Lamb Weston / Lutosa 9mm",
+        "2.5 kg Bag",
+        18,
+        "1 Gram (g)",
+        "=E21/2500"
+      ],
+      [
+        "ING-17",
+        "High-Heat Frying Oil",
+        "Commercial 18L Tin",
+        "18 Liter Tin",
+        108,
+        "1 Liter",
+        "=E22/18"
+      ],
+      [
+        "ING-18",
+        "Mac & Cheese Prepared Mix (Raw)",
+        "Elbow mac, mornay & cheese (p.13)",
+        "4 kg Batch",
+        64,
+        "1 Gram (g)",
+        "=E23/4000"
+      ],
+      [
+        "ING-19",
+        "Panko Breadcrumbs & Egg Dip",
+        "For Mac Balls & Onion Rings",
+        "1 kg Batch",
+        15,
+        "1 Gram (g)",
+        "=E24/1000"
+      ],
+      [
+        "ING-20",
+        "Fresh Onions (Large for Rings)",
+        "Soğan Halkası (p.12)",
+        "5 kg Bag",
+        12,
+        "1 Gram (g)",
+        "=E25/5000"
+      ],
+      [
+        "ING-21",
+        "Vanilla / Chocolate Ice Cream",
+        "Commercial Hard Scoop",
+        "5 Liter Tub",
+        55,
+        "1 Gram (g)",
+        "=E26/5000"
+      ],
+      [
+        "ING-22",
+        "Whole Fresh Milk",
+        "Baladna / Almarai",
+        "2 Liter Bottle",
+        12,
+        "1 Liter",
+        "=E27/2"
+      ],
+      [
+        "ING-23",
+        "House Chocolate Brownie (Baked)",
+        "Brownie Recipe (p.19)",
+        "Tray 24 portions",
+        36,
+        "1 Portion",
+        "=E28/24"
+      ],
+      [
+        "ING-24",
+        "Strawberries & Fruit Puree",
+        "Frozen fruit & puree (p.21)",
+        "1 kg Pack",
+        20,
+        "1 Gram (g)",
+        "=E29/1000"
+      ],
+      [
+        "ING-25",
+        "Fresh Citrus Lemonade Base",
+        "Limonata Recipe (p.22)",
+        "3 Liter Batch",
+        18,
+        "1 Liter",
+        "=E30/3"
+      ],
+      [
+        "ING-26",
+        "Soft Drink Can (330ml)",
+        "Coca-Cola / Sprite Case",
+        "Case of 24 cans",
+        48,
+        "1 Can",
+        "=E31/24"
+      ],
+      [
+        "ING-27",
+        "Packaging: Burger Wrap + Box + Seal",
+        "Greaseproof + Kraft Box",
+        "Pack of 500",
+        375,
+        "1 Set",
+        "=E32/500"
+      ],
+      [
+        "ING-28",
+        "Packaging: 16oz Shake Cup + Lid + Straw",
+        "Clear PET + Dome Lid",
+        "Pack of 500",
+        350,
+        "1 Set",
+        "=E33/500"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SECTION B: FINISHED PRODUCT RECIPE BREAKDOWNS (COGS PER SERVING)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "1. THE CLASSIC SINGLE SMASH (75g)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        22,
+        "Portion Cost"
+      ],
+      [
+        "1x 75g beef patty, potato bun, house smash sauce, 1x American cheese, cucumber relish, grilled onions",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Potato Bun",
+        "1 Bun",
+        "",
+        "",
+        "",
+        "=G8*1"
+      ],
+      [
+        "",
+        "80/20 Beef Patty (75g)",
+        "75 grams",
+        "",
+        "",
+        "",
+        "=G6*75"
+      ],
+      [
+        "",
+        "American Cheese Slice",
+        "1 slice",
+        "",
+        "",
+        "",
+        "=G9*1"
+      ],
+      [
+        "",
+        "House Smash Sauce (p.5)",
+        "25 grams",
+        "",
+        "",
+        "",
+        "=G11*25"
+      ],
+      [
+        "",
+        "Cucumber Relish (p.6)",
+        "15 grams",
+        "",
+        "",
+        "",
+        "=G19*15"
+      ],
+      [
+        "",
+        "Grilled / Sautéed Onions",
+        "10 grams",
+        "",
+        "",
+        "",
+        "=G16*10"
+      ],
+      [
+        "",
+        "Butter / Tallow Glaze",
+        "8 grams",
+        "",
+        "",
+        "",
+        "=G20*8"
+      ],
+      [
+        "",
+        "Packaging (Wrap + Box + Seal)",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G32*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — THE CLASSIC SINGLE SMASH (75g)",
+        "",
+        "",
+        "",
+        "=(F37-G47)/F37",
+        "=SUM(G39:G46)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "2. THE CLASSIC DOUBLE SMASH (HERO 150g)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        28,
+        "Portion Cost"
+      ],
+      [
+        "2x 75g beef patties (150g), potato bun, house smash sauce, 2x American cheese, cucumber relish, grilled onions",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Potato Bun",
+        "1 Bun",
+        "",
+        "",
+        "",
+        "=G8*1"
+      ],
+      [
+        "",
+        "80/20 Beef Patties (150g)",
+        "150 grams",
+        "",
+        "",
+        "",
+        "=G6*150"
+      ],
+      [
+        "",
+        "American Cheese Slices",
+        "2 slices",
+        "",
+        "",
+        "",
+        "=G9*2"
+      ],
+      [
+        "",
+        "House Smash Sauce (p.5)",
+        "30 grams",
+        "",
+        "",
+        "",
+        "=G11*30"
+      ],
+      [
+        "",
+        "Cucumber Relish (p.6)",
+        "20 grams",
+        "",
+        "",
+        "",
+        "=G19*20"
+      ],
+      [
+        "",
+        "Grilled / Sautéed Onions",
+        "15 grams",
+        "",
+        "",
+        "",
+        "=G16*15"
+      ],
+      [
+        "",
+        "Butter / Tallow Glaze",
+        "10 grams",
+        "",
+        "",
+        "",
+        "=G20*10"
+      ],
+      [
+        "",
+        "Packaging (Wrap + Box + Seal)",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G32*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — THE CLASSIC DOUBLE SMASH (HERO 150g)",
+        "",
+        "",
+        "",
+        "=(F49-G59)/F49",
+        "=SUM(G51:G58)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "3. TRUFFLE MUSHROOM SMASH (GOURMET HERO)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        36,
+        "Portion Cost"
+      ],
+      [
+        "2x 75g beef patties (150g), potato bun, rich chestnut Duxelles (p.1), sautéed mushrooms (p.2), Kaşar cheese, truffle mayo (p.1)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Potato Bun",
+        "1 Bun",
+        "",
+        "",
+        "",
+        "=G8*1"
+      ],
+      [
+        "",
+        "80/20 Beef Patties (150g)",
+        "150 grams",
+        "",
+        "",
+        "",
+        "=G6*150"
+      ],
+      [
+        "",
+        "Kaşar / Melting Cheese",
+        "30 grams",
+        "",
+        "",
+        "",
+        "=G10*30"
+      ],
+      [
+        "",
+        "Mushroom Duxelles & Sauté (p.1,2)",
+        "40 grams",
+        "",
+        "",
+        "",
+        "=G13*40"
+      ],
+      [
+        "",
+        "Truffle Mayo (p.1)",
+        "25 grams",
+        "",
+        "",
+        "",
+        "=G12*25"
+      ],
+      [
+        "",
+        "Butter / Tallow Glaze",
+        "10 grams",
+        "",
+        "",
+        "",
+        "=G20*10"
+      ],
+      [
+        "",
+        "Packaging (Wrap + Box + Seal)",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G32*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — TRUFFLE MUSHROOM SMASH (GOURMET HERO)",
+        "",
+        "",
+        "",
+        "=(F61-G70)/F61",
+        "=SUM(G63:G69)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "4. THE SMOKY CHEDDAR & CRISPY ONION",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        32,
+        "Portion Cost"
+      ],
+      [
+        "2x 75g beef patties (150g), potato bun, warm cheddar mornay sauce (p.10), caramelized onions (p.7), crispy onions, 2x cheddar",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Potato Bun",
+        "1 Bun",
+        "",
+        "",
+        "",
+        "=G8*1"
+      ],
+      [
+        "",
+        "80/20 Beef Patties (150g)",
+        "150 grams",
+        "",
+        "",
+        "",
+        "=G6*150"
+      ],
+      [
+        "",
+        "American Cheese Slices",
+        "2 slices",
+        "",
+        "",
+        "",
+        "=G9*2"
+      ],
+      [
+        "",
+        "In-House Cheddar Sauce (p.10)",
+        "40 grams",
+        "",
+        "",
+        "",
+        "=G14*40"
+      ],
+      [
+        "",
+        "Caramelized Onions (p.7)",
+        "25 grams",
+        "",
+        "",
+        "",
+        "=G16*25"
+      ],
+      [
+        "",
+        "Crispy Fried Onions",
+        "15 grams",
+        "",
+        "",
+        "",
+        "=G17*15"
+      ],
+      [
+        "",
+        "Butter / Tallow Glaze",
+        "10 grams",
+        "",
+        "",
+        "",
+        "=G20*10"
+      ],
+      [
+        "",
+        "Packaging (Wrap + Box + Seal)",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G32*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — THE SMOKY CHEDDAR & CRISPY ONION",
+        "",
+        "",
+        "",
+        "=(F72-G82)/F72",
+        "=SUM(G74:G81)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "5. PRIME CRISPY CHICKEN (GOCHUJANG SLAW)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        30,
+        "Portion Cost"
+      ],
+      [
+        "150g buttermilk-brined crispy chicken thigh (p.8), Gochujang glaze & mayo (p.3,7), purple cabbage & pickled onion slaw (p.23)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Potato Bun",
+        "1 Bun",
+        "",
+        "",
+        "",
+        "=G8*1"
+      ],
+      [
+        "",
+        "Chicken Thigh Fillet (150g)",
+        "150 grams",
+        "",
+        "",
+        "",
+        "=G7*150"
+      ],
+      [
+        "",
+        "Panko Breading & Fry Oil",
+        "40g / 0.05L",
+        "",
+        "",
+        "",
+        "=G24*30+G22*0.05"
+      ],
+      [
+        "",
+        "Gochujang Mayo (p.7)",
+        "30 grams",
+        "",
+        "",
+        "",
+        "=G15*30"
+      ],
+      [
+        "",
+        "Pickled Purple Cabbage Slaw (p.23)",
+        "40 grams",
+        "",
+        "",
+        "",
+        "=G18*40"
+      ],
+      [
+        "",
+        "Packaging (Wrap + Box + Seal)",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G32*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — PRIME CRISPY CHICKEN (GOCHUJANG SLAW)",
+        "",
+        "",
+        "",
+        "=(F84-G92)/F84",
+        "=SUM(G86:G91)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "6. SEASONED CRINKLE-CUT FRIES (180g Regular)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        10,
+        "Portion Cost"
+      ],
+      [
+        "Crispy golden crinkle cut fries tossed in signature house seasoning salt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Crinkle-Cut Fries (Frozen)",
+        "180 grams",
+        "",
+        "",
+        "",
+        "=G21*180"
+      ],
+      [
+        "",
+        "Frying Oil Consumption",
+        "0.04 Liters",
+        "",
+        "",
+        "",
+        "=G22*0.04"
+      ],
+      [
+        "",
+        "Packaging Scoop Box",
+        "1 Box",
+        "",
+        "",
+        "",
+        "0.20"
+      ],
+      [
+        "",
+        "TOTAL COGS — SEASONED CRINKLE-CUT FRIES (180g Regular)",
+        "",
+        "",
+        "",
+        "=(F94-G99)/F94",
+        "=SUM(G96:G98)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "7. SMASH BROS LOADED DIRTY FRIES",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        24,
+        "Portion Cost"
+      ],
+      [
+        "220g fries topped with 75g chopped beef patty, warm cheddar sauce (p.10), house burger sauce & jalapeños",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Crinkle-Cut Fries",
+        "220 grams",
+        "",
+        "",
+        "",
+        "=G21*220"
+      ],
+      [
+        "",
+        "Frying Oil Consumption",
+        "0.05 Liters",
+        "",
+        "",
+        "",
+        "=G22*0.05"
+      ],
+      [
+        "",
+        "Chopped Beef Patty (75g)",
+        "75 grams",
+        "",
+        "",
+        "",
+        "=G6*75"
+      ],
+      [
+        "",
+        "Warm Cheddar Sauce (p.10)",
+        "50 grams",
+        "",
+        "",
+        "",
+        "=G14*50"
+      ],
+      [
+        "",
+        "House Smash Sauce (p.5)",
+        "30 grams",
+        "",
+        "",
+        "",
+        "=G11*30"
+      ],
+      [
+        "",
+        "Pickles & Jalapeño",
+        "20 grams",
+        "",
+        "",
+        "",
+        "=G19*20"
+      ],
+      [
+        "",
+        "Thermal Clamshell Packaging",
+        "1 Box",
+        "",
+        "",
+        "",
+        "0.55"
+      ],
+      [
+        "",
+        "TOTAL COGS — SMASH BROS LOADED DIRTY FRIES",
+        "",
+        "",
+        "",
+        "=(F101-G110)/F101",
+        "=SUM(G103:G109)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "8. CRISPY MAC & CHEESE BALLS (4 PIECES)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        18,
+        "Portion Cost"
+      ],
+      [
+        "4x 36g panko-breaded mac & cheese balls (p.13-14), cheddar & mozzarella mornay, golden fried, served with dip",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Mac & Cheese Mix (144g total)",
+        "144 grams",
+        "",
+        "",
+        "",
+        "=G23*144"
+      ],
+      [
+        "",
+        "Panko & Egg Breading (30g)",
+        "30 grams",
+        "",
+        "",
+        "",
+        "=G24*30"
+      ],
+      [
+        "",
+        "Frying Oil Consumption",
+        "0.05 Liters",
+        "",
+        "",
+        "",
+        "=G22*0.05"
+      ],
+      [
+        "",
+        "Dip Sauce (Truffle or Sriracha Mayo)",
+        "30 grams",
+        "",
+        "",
+        "",
+        "=G12*15+G11*15"
+      ],
+      [
+        "",
+        "Packaging Scoop Box",
+        "1 Box",
+        "",
+        "",
+        "",
+        "0.45"
+      ],
+      [
+        "",
+        "TOTAL COGS — CRISPY MAC & CHEESE BALLS (4 PIECES)",
+        "",
+        "",
+        "",
+        "=(F112-G119)/F112",
+        "=SUM(G114:G118)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "9. CRISPY BATTERED ONION RINGS (8 PIECES)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        14,
+        "Portion Cost"
+      ],
+      [
+        "Fresh yellow onion rings in sparkling soda batter & crunchy panko (p.12), served with house sauce",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Fresh Onion Rings (150g)",
+        "150 grams",
+        "",
+        "",
+        "",
+        "=G25*150"
+      ],
+      [
+        "",
+        "Soda Batter & Panko (50g)",
+        "50 grams",
+        "",
+        "",
+        "",
+        "=G24*50"
+      ],
+      [
+        "",
+        "Frying Oil Consumption",
+        "0.04 Liters",
+        "",
+        "",
+        "",
+        "=G22*0.04"
+      ],
+      [
+        "",
+        "Dip Sauce (House Burger Sauce)",
+        "30 grams",
+        "",
+        "",
+        "",
+        "=G11*30"
+      ],
+      [
+        "",
+        "Packaging Scoop Box",
+        "1 Box",
+        "",
+        "",
+        "",
+        "0.35"
+      ],
+      [
+        "",
+        "TOTAL COGS — CRISPY BATTERED ONION RINGS (8 PIECES)",
+        "",
+        "",
+        "",
+        "=(F121-G128)/F121",
+        "=SUM(G123:G127)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "10. CLASSIC CHOCOLATE MILKSHAKE (16oz)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        18,
+        "Portion Cost"
+      ],
+      [
+        "100g rich chocolate ice cream, 120g whole milk, 120g ice, chocolate sauce drizzle (p.21)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Chocolate Ice Cream",
+        "100 grams",
+        "",
+        "",
+        "",
+        "=G26*100"
+      ],
+      [
+        "",
+        "Whole Fresh Milk",
+        "0.12 Liters",
+        "",
+        "",
+        "",
+        "=G27*0.12"
+      ],
+      [
+        "",
+        "Ice & Chocolate Drizzle",
+        "120g Ice + 15g Sauce",
+        "",
+        "",
+        "",
+        "0.40"
+      ],
+      [
+        "",
+        "16oz PET Cup + Dome Lid + Straw",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G33*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — CLASSIC CHOCOLATE MILKSHAKE (16oz)",
+        "",
+        "",
+        "",
+        "=(F130-G136)/F130",
+        "=SUM(G132:G135)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "11. REAL STRAWBERRY MILKSHAKE (16oz)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        20,
+        "Portion Cost"
+      ],
+      [
+        "100g vanilla ice cream, 65g frozen strawberries, 14g strawberry marmalade, 120g milk, ice (p.21)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Vanilla Ice Cream",
+        "100 grams",
+        "",
+        "",
+        "",
+        "=G26*100"
+      ],
+      [
+        "",
+        "Whole Fresh Milk",
+        "0.12 Liters",
+        "",
+        "",
+        "",
+        "=G27*0.12"
+      ],
+      [
+        "",
+        "Real Strawberries & Marmalade (p.21)",
+        "80 grams",
+        "",
+        "",
+        "",
+        "=G29*80"
+      ],
+      [
+        "",
+        "16oz PET Cup + Dome Lid + Straw",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G33*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — REAL STRAWBERRY MILKSHAKE (16oz)",
+        "",
+        "",
+        "",
+        "=(F138-G144)/F138",
+        "=SUM(G140:G143)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "12. BANANA BROWNIE BLAST SHAKE (16oz - SIGNATURE)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        22,
+        "Portion Cost"
+      ],
+      [
+        "100g vanilla ice cream, fresh ripe banana, 30g chunks of house-baked chocolate brownie (p.19), whole milk (p.21)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Vanilla Ice Cream",
+        "100 grams",
+        "",
+        "",
+        "",
+        "=G26*100"
+      ],
+      [
+        "",
+        "Whole Fresh Milk",
+        "0.12 Liters",
+        "",
+        "",
+        "",
+        "=G27*0.12"
+      ],
+      [
+        "",
+        "Fresh Ripe Banana (80g)",
+        "80 grams",
+        "",
+        "",
+        "",
+        "0.60"
+      ],
+      [
+        "",
+        "House-Baked Brownie Chunks (p.19)",
+        "30 grams (~0.5 portion)",
+        "",
+        "",
+        "",
+        "=G28*0.5"
+      ],
+      [
+        "",
+        "16oz PET Cup + Dome Lid + Straw",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G33*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — BANANA BROWNIE BLAST SHAKE (16oz - SIGNATURE)",
+        "",
+        "",
+        "",
+        "=(F146-G153)/F146",
+        "=SUM(G148:G152)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "13. FRESH CITRUS CRAFT LEMONADE (16oz)",
+        "",
+        "",
+        "",
+        "Target Retail:",
+        12,
+        "Portion Cost"
+      ],
+      [
+        "House squeezed lemon & orange juice with fresh citrus zest reduction syrup (p.22), poured over ice",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Craft Limonata Base (p.22)",
+        "0.35 Liters",
+        "",
+        "",
+        "",
+        "=G30*0.35"
+      ],
+      [
+        "",
+        "Ice & Lemon Wheel Garnish",
+        "150g Ice",
+        "",
+        "",
+        "",
+        "0.30"
+      ],
+      [
+        "",
+        "16oz PET Cup + Flat Lid + Straw",
+        "1 Set",
+        "",
+        "",
+        "",
+        "=G33*1"
+      ],
+      [
+        "",
+        "TOTAL COGS — FRESH CITRUS CRAFT LEMONADE (16oz)",
+        "",
+        "",
+        "",
+        "=(F155-G160)/F155",
+        "=SUM(G157:G159)"
+      ]
+    ]
+  },
+  {
+    "op": "clear",
+    "range": "'Menu Margins'!A1:K100"
+  },
+  {
+    "op": "write",
+    "range": "'Menu Margins'!A1",
+    "data": [
+      [
+        "SMASH BROS RESTAURANT — GOURMET MENU & CHANNEL MARGIN MATRIX",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Single & Double Burgers, Full Meals, 4 Sides, 3 Shakes & Drinks: In-Store (0% Fee) vs. Talabat & Snoonu (22% Commission)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "MENU ITEM SPECIFICATION",
+        "",
+        "",
+        "IN-STORE / CURBSIDE (0% COMMISSION)",
+        "",
+        "",
+        "",
+        "TALABAT / SNOONU DELIVERY (22% CUT)",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Item ID",
+        "Menu Item & Recipe Name",
+        "COGS (QAR)",
+        "In-Store Price",
+        "Gross Profit",
+        "Food Cost %",
+        "Margin %",
+        "Delivery Price",
+        "22% Cut",
+        "Net Payout",
+        "Net Margin %"
+      ],
+      [
+        "SB-00",
+        "The Classic Single Smash (75g)",
+        "='Recipe Costing'!G47",
+        22,
+        "=D6-C6",
+        "=C6/D6",
+        "=E6/D6",
+        26,
+        "=H6*0.22",
+        "=H6-I6",
+        "=(J6-C6)/H6"
+      ],
+      [
+        "SB-01",
+        "The Classic Double Smash (Hero 150g)",
+        "='Recipe Costing'!G59",
+        28,
+        "=D7-C7",
+        "=C7/D7",
+        "=E7/D7",
+        32,
+        "=H7*0.22",
+        "=H7-I7",
+        "=(J7-C7)/H7"
+      ],
+      [
+        "SB-02",
+        "Truffle Mushroom Smash (Gourmet Hero)",
+        "='Recipe Costing'!G70",
+        36,
+        "=D8-C8",
+        "=C8/D8",
+        "=E8/D8",
+        42,
+        "=H8*0.22",
+        "=H8-I8",
+        "=(J8-C8)/H8"
+      ],
+      [
+        "SB-03",
+        "Smoky Cheddar & Crispy Onion",
+        "='Recipe Costing'!G82",
+        32,
+        "=D9-C9",
+        "=C9/D9",
+        "=E9/D9",
+        36,
+        "=H9*0.22",
+        "=H9-I9",
+        "=(J9-C9)/H9"
+      ],
+      [
+        "SB-04",
+        "Prime Crispy Chicken (Gochujang Slaw)",
+        "='Recipe Costing'!G92",
+        30,
+        "=D10-C10",
+        "=C10/D10",
+        "=E10/D10",
+        34,
+        "=H10*0.22",
+        "=H10-I10",
+        "=(J10-C10)/H10"
+      ],
+      [
+        "SB-05",
+        "Seasoned Crinkle-Cut Fries (180g)",
+        "='Recipe Costing'!G99",
+        10,
+        "=D11-C11",
+        "=C11/D11",
+        "=E11/D11",
+        12,
+        "=H11*0.22",
+        "=H11-I11",
+        "=(J11-C11)/H11"
+      ],
+      [
+        "SB-06",
+        "Smash Bros Loaded Dirty Fries",
+        "='Recipe Costing'!G110",
+        24,
+        "=D12-C12",
+        "=C12/D12",
+        "=E12/D12",
+        28,
+        "=H12*0.22",
+        "=H12-I12",
+        "=(J12-C12)/H12"
+      ],
+      [
+        "SB-07",
+        "Crispy Mac & Cheese Balls (4 pcs)",
+        "='Recipe Costing'!G119",
+        18,
+        "=D13-C13",
+        "=C13/D13",
+        "=E13/D13",
+        22,
+        "=H13*0.22",
+        "=H13-I13",
+        "=(J13-C13)/H13"
+      ],
+      [
+        "SB-08",
+        "Crispy Battered Onion Rings (8 pcs)",
+        "='Recipe Costing'!G128",
+        14,
+        "=D14-C14",
+        "=C14/D14",
+        "=E14/D14",
+        16,
+        "=H14*0.22",
+        "=H14-I14",
+        "=(J14-C14)/H14"
+      ],
+      [
+        "SB-09",
+        "Classic Chocolate Milkshake (16oz)",
+        "='Recipe Costing'!G136",
+        18,
+        "=D15-C15",
+        "=C15/D15",
+        "=E15/D15",
+        22,
+        "=H15*0.22",
+        "=H15-I15",
+        "=(J15-C15)/H15"
+      ],
+      [
+        "SB-10",
+        "Real Strawberry Milkshake (16oz)",
+        "='Recipe Costing'!G144",
+        20,
+        "=D16-C16",
+        "=C16/D16",
+        "=E16/D16",
+        24,
+        "=H16*0.22",
+        "=H16-I16",
+        "=(J16-C16)/H16"
+      ],
+      [
+        "SB-11",
+        "Banana Brownie Blast Shake (16oz)",
+        "='Recipe Costing'!G153",
+        22,
+        "=D17-C17",
+        "=C17/D17",
+        "=E17/D17",
+        26,
+        "=H17*0.22",
+        "=H17-I17",
+        "=(J17-C17)/H17"
+      ],
+      [
+        "SB-12",
+        "Fresh Citrus Craft Lemonade (16oz)",
+        "='Recipe Costing'!G160",
+        12,
+        "=D18-C18",
+        "=C18/D18",
+        "=E18/D18",
+        14,
+        "=H18*0.22",
+        "=H18-I18",
+        "=(J18-C18)/H18"
+      ],
+      [
+        "SB-13",
+        "Soft Drink Can (330ml)",
+        "='Recipe Costing'!G31",
+        5,
+        "=D19-C19",
+        "=C19/D19",
+        "=E19/D19",
+        6,
+        "=H19*0.22",
+        "=H19-I19",
+        "=(J19-C19)/H19"
+      ],
+      [
+        "SB-MEAL-00",
+        "Classic Single Meal (Single + Fries + Drink)",
+        "=C6+C11+C19+0.5",
+        32,
+        "=D20-C20",
+        "=C20/D20",
+        "=E20/D20",
+        38,
+        "=H20*0.22",
+        "=H20-I20",
+        "=(J20-C20)/H20"
+      ],
+      [
+        "SB-MEAL-01",
+        "Hero Classic Double Meal (Double + Fries + Drink)",
+        "=C7+C11+C19+0.5",
+        38,
+        "=D21-C21",
+        "=C21/D21",
+        "=E21/D21",
+        45,
+        "=H21*0.22",
+        "=H21-I21",
+        "=(J21-C21)/H21"
+      ],
+      [
+        "SB-MEAL-02",
+        "Truffle Gourmet Meal (Truffle + Fries + Drink)",
+        "=C8+C11+C19+0.5",
+        46,
+        "=D22-C22",
+        "=C22/D22",
+        "=E22/D22",
+        54,
+        "=H22*0.22",
+        "=H22-I22",
+        "=(J22-C22)/H22"
+      ],
+      [
+        "SB-MEAL-03",
+        "Smoky Cheddar Meal (Cheddar + Fries + Drink)",
+        "=C9+C11+C19+0.5",
+        42,
+        "=D23-C23",
+        "=C23/D23",
+        "=E23/D23",
+        48,
+        "=H23*0.22",
+        "=H23-I23",
+        "=(J23-C23)/H23"
+      ],
+      [
+        "SB-MEAL-04",
+        "Prime Crispy Chicken Meal (Chicken + Fries + Drink)",
+        "=C10+C11+C19+0.5",
+        40,
+        "=D24-C24",
+        "=C24/D24",
+        "=E24/D24",
+        46,
+        "=H24*0.22",
+        "=H24-I24",
+        "=(J24-C24)/H24"
+      ],
+      [
+        "SB-VIP-01",
+        "Ultimate Truffle VIP Combo (Truffle + Mac Balls + Shake)",
+        "=C8+C13+C17+0.5",
+        65,
+        "=D25-C25",
+        "=C25/D25",
+        "=E25/D25",
+        75,
+        "=H25*0.22",
+        "=H25-I25",
+        "=(J25-C25)/H25"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "CULINARY & AGGREGATOR PROFIT STRATEGY",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "1. Single vs. Double Meal Anchor Ladder:",
+        "",
+        "",
+        "Offering the Single Meal at QAR 32 in-store provides a strong budget entry-point for gym-goers and students. Crucially, it makes the Hero Double Meal at QAR 38 look irresistible (+QAR 6 for double beef and double cheese!), effortlessly driving 75%+ of customers to upgrade.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "2. High-Margin Chef Sides (Mac & Cheese & Onion Rings):",
+        "",
+        "",
+        "Sides like Fried Mac & Cheese Balls and Onion Rings cost only QAR 2.20 – 4.70 to prepare but sell for QAR 14 – 18. They provide phenomenal gross margins (>73%) and give your menu gourmet authenticity over standard fries.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "3. Truffle Mushroom Smash as Revenue Engine:",
+        "",
+        "",
+        "With chestnut mushroom Duxelles and Truffle Mayo, this burger easily sells for QAR 36 in-store and QAR 42 on Talabat. It produces QAR 23.80 in net profit per burger—making it your highest cash-generating item.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ]
+  }
+]

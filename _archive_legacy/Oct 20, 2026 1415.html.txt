@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smash Bros Burgers - Financial Study & Multi-Year Forecast</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            neonblue: '#00D2FF',
+                            neonred: '#FF3333',
+                            flameorange: '#FF8800',
+                            darkbg: '#080B12',
+                            cardbg: '#131A29',
+                            bordercol: '#1E293B',
+                            gold: '#F59E0B',
+                            emerald: '#10B981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080B12;
+            color: #F8FAFC;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .glass-card {
+            background: #131A29;
+            border: 1px solid #1E293B;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .neon-glow-blue {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+        .neon-glow-red {
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Top Navigation Header -->
+    <header class="border-b border-slate-800 bg-[#080B12]/95 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#00D2FF] neon-glow-blue flex-shrink-0 bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=200&auto=format&fit=crop" onerror="this.src='https://placehold.co/100x100/131A29/00D2FF?text=SB'" alt="Smash Bros Official Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="font-black text-xl text-[#FF3333] tracking-wider uppercase block">SMASH BROS <span class="text-[#FF8800]">BURGERS</span></span>
+                    <span class="text-xs text-[#00D2FF] font-medium tracking-wide">QSC Kiosk Financial Study & Forecast</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                <span class="px-3 py-1 bg-[#00D2FF]/10 text-[#00D2FF] border border-[#00D2FF]/30 rounded-full font-medium">Qatar Sports Club</span>
+                <span class="px-3 py-1 bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/30 rounded-full font-medium hidden md:inline">64.9% Margin</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-10">
+
+        <!-- Executive Summary Banner -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-[#FF3333] relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                <div class="w-64 h-64 rounded-full bg-[#FF8800] blur-3xl"></div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 relative z-10">
+                <div>
+                    <div class="inline-flex items-center space-x-2 text-[#00D2FF] text-sm font-semibold tracking-wider uppercase mb-1">
+                        <span>● Official Brand Financial Study</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Multi-Year Financial Forecast & Feasibility Model</h1>
+                    <p class="mt-2 text-slate-400 max-w-3xl text-sm sm:text-base leading-relaxed">
+                        Comprehensive operational feasibility study for Smash Bros Burgers at Qatar Sports Club (QSC). Built on fixed monthly overhead of <strong class="text-slate-200">QAR 12,300</strong> (locked rent + QAR 2,300 loan/utilities), a high contribution margin of <strong class="text-emerald-400">64.9%</strong>, and conservative volume benchmarks from QSC cluster throughput.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="bg-[#131A29] p-4 rounded-xl border border-slate-700 text-center min-w-[130px]">
+                        <span class="text-xs text-slate-400 block uppercase font-medium">Break-Even</span>
+                        <span class="text-2xl font-bold text-[#00D2FF]">14 <span class="text-xs font-normal text-slate-400">combos/day</span></span>
+                    </div>
+                    <div class="bg-[#131A29] p-4 rounded-xl border border-slate-700 text-center min-w-[130px]">
+                        <span class="text-xs text-slate-400 block uppercase font-medium">Year 1 Net Profit</span>
+                        <span class="text-2xl font-bold text-emerald-400">QAR 271K</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Grid -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="glass-card p-5 rounded-xl border-t-2 border-t-[#00D2FF]">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Fixed Monthly Overhead</p>
+                        <h3 class="text-2xl font-bold text-white mt-1">QAR 12,300</h3>
+                    </div>
+                    <span class="p-2 bg-[#00D2FF]/10 text-[#00D2FF] rounded-lg text-lg">🏢</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-3"><span class="text-[#00D2FF] font-semibold">Strictly Flat Rent</span> (QAR 10k) + Loan & Utilities (QAR 2.3k).</p>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl border-t-2 border-t-[#10B981]">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Net Profit / Combo</p>
+                        <h3 class="text-2xl font-bold text-[#10B981] mt-1">QAR 29.20</h3>
+                    </div>
+                    <span class="p-2 bg-[#10B981]/10 text-[#10B981] rounded-lg text-lg">💰</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-3"><span class="text-[#10B981] font-semibold">64.9% Margin</span> on standard QAR 45 meal combo.</p>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl border-t-2 border-t-[#FF8800]">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Daily Break-Even</p>
+                        <h3 class="text-2xl font-bold text-[#FF8800] mt-1">14 Combos</h3>
+                    </div>
+                    <span class="p-2 bg-[#FF8800]/10 text-[#FF8800] rounded-lg text-lg">🎯</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-3"><span class="text-[#FF8800] font-semibold">Under 1 hour</span> of peak QSC car-hop customer flow.</p>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl border-t-2 border-t-[#FF3333]">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">3-Year Projected Profit</p>
+                        <h3 class="text-2xl font-bold text-white mt-1">QAR 1.34M</h3>
+                    </div>
+                    <span class="p-2 bg-[#FF3333]/10 text-[#FF3333] rounded-lg text-lg">📈</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-3"><span class="text-[#FF3333] font-semibold">Cumulative Cash Flow</span> across Years 1, 2, & 3 combined.</p>
+            </div>
+        </section>
+
+        <!-- Section 1: Unit Economics & Capital Setup -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                        <span>🍔</span>
+                        <span>Unit Economics per Combo Meal</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Every standard Smash Bros Combo is priced at <strong class="text-white">QAR 45.00</strong> (Smash burger, seasoned fries, drink). Direct ingredient costs stay low due to streamlined prep, yielding exceptional unit contribution.
+                    </p>
+                    <div class="chart-container mt-4">
+                        <canvas id="unitEconomicsChart"></canvas>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-3 text-center">
+                    <div>
+                        <span class="text-xs text-slate-400 block">Retail Price</span>
+                        <span class="text-sm font-bold text-white">QAR 45.00</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">COGS + POS</span>
+                        <span class="text-sm font-bold text-[#FF3333]">QAR 15.80</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">Contribution</span>
+                        <span class="text-sm font-bold text-[#10B981]">QAR 29.20</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                        <span>🛠️</span>
+                        <span>Initial Launch Capital Allocation</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Upfront startup costs are optimized by acquiring existing kiosk infrastructure at QSC (QAR 10,500 after cancelling 2 tables) combined with new equipment & table-top chillers (QAR 6,000).
+                    </p>
+                    <div class="chart-container mt-4">
+                        <canvas id="capitalSetupChart"></canvas>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-800 flex justify-between items-center text-xs">
+                    <span class="text-slate-400">Total Capital Outlay Required:</span>
+                    <span class="text-base font-bold text-[#00D2FF]">QAR 16,500</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 3-Year Multi-Year Financial Forecast -->
+        <section class="glass-card p-6 sm:p-8 rounded-2xl">
+            <div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                            <span>🚀</span>
+                            <span>3-Year Multi-Year Financial Projection</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1 max-w-2xl">
+                            Multi-year scaling assumes steady daily volume growth (Year 1: 40/day, Year 2: 60/day, Year 3: 75/day). Rent is locked flat while a <strong class="text-[#FF3333]">4% annual raw material inflation buffer</strong> is factored into Years 2 and 3.
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 text-xs">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-3 bg-[#FF8800] rounded-sm inline-block"></span>
+                            <span class="text-slate-300">Gross Revenue</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-3 bg-[#10B981] rounded-sm inline-block"></span>
+                            <span class="text-slate-300">Net Operating Profit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container mt-6" style="max-width: 100%; height: 360px;">
+                    <canvas id="multiYearChart"></canvas>
+                </div>
+
+                <!-- Detailed Financial Table -->
+                <div class="mt-6 overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-[#080B12] text-slate-400 uppercase text-[10px] tracking-wider">
+                            <tr>
+                                <th class="p-3">Financial Metric</th>
+                                <th class="p-3">Year 1 (40 Combos/Day)</th>
+                                <th class="p-3">Year 2 (60 Combos/Day)</th>
+                                <th class="p-3">Year 3 (75 Combos/Day)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 font-mono">
+                            <tr>
+                                <td class="p-3 font-sans font-medium text-white">Daily Volume Target</td>
+                                <td class="p-3">40 combos / day</td>
+                                <td class="p-3">60 combos / day</td>
+                                <td class="p-3">75 combos / day</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-sans font-medium text-white">Annual Sales Volume</td>
+                                <td class="p-3">14,400 combos</td>
+                                <td class="p-3">21,600 combos</td>
+                                <td class="p-3">27,000 combos</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-sans font-medium text-white">Variable Cost / Combo</td>
+                                <td class="p-3">QAR 15.80</td>
+                                <td class="p-3 text-[#FF8800]">QAR 16.43 (+4% infl)</td>
+                                <td class="p-3 text-[#FF8800]">QAR 17.09 (+4% infl)</td>
+                            </tr>
+                            <tr class="bg-[#131A29]">
+                                <td class="p-3 font-sans font-bold text-[#FF8800]">Gross Annual Revenue</td>
+                                <td class="p-3 font-bold text-white">QAR 648,000</td>
+                                <td class="p-3 font-bold text-white">QAR 972,000</td>
+                                <td class="p-3 font-bold text-white">QAR 1,215,000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-sans text-slate-400">Total Variable Costs</td>
+                                <td class="p-3 text-[#FF3333]">QAR 227,520</td>
+                                <td class="p-3 text-[#FF3333]">QAR 354,888</td>
+                                <td class="p-3 text-[#FF3333]">QAR 461,430</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-sans text-slate-400">Total Fixed Overhead + Audits</td>
+                                <td class="p-3 text-[#FF3333]">QAR 149,600</td>
+                                <td class="p-3 text-[#FF3333]">QAR 149,600 (Flat Rent)</td>
+                                <td class="p-3 text-[#FF3333]">QAR 149,600 (Flat Rent)</td>
+                            </tr>
+                            <tr class="bg-[#10B981]/10 border-t-2 border-[#10B981]/50">
+                                <td class="p-3 font-sans font-bold text-[#10B981]">Net Operating Profit (Pre-Tax)</td>
+                                <td class="p-3 font-bold text-[#10B981]">QAR 270,880</td>
+                                <td class="p-3 font-bold text-[#10B981]">QAR 467,512</td>
+                                <td class="p-3 font-bold text-[#10B981]">QAR 603,970</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: QSC Cluster Market Context & Volume Tiers -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 glass-card p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                        <span>🏟️</span>
+                        <span>Qatar Sports Club (QSC) Cluster Volume Benchmarks</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Market throughput across active QSC drive-thru vendors averages over <strong class="text-slate-200">2,440 meals daily (~890,000 annually)</strong>. Comparing Smash Bros' targets against competitor tiers demonstrates how conservative our volume targets are—requiring under 24% of Tier 3 sales to reach peak profitability.
+                    </p>
+                    <div class="chart-container mt-4" style="max-width: 100%;">
+                        <canvas id="qscClusterChart"></canvas>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800">
+                    <strong class="text-[#00D2FF]">Match-Day Upside:</strong> During stadium matches, daily cluster velocity spikes by +150% to +200% (5,000+ total meals/day), providing massive unmodeled profit surges.
+                </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                        <span>📋</span>
+                        <span>Hidden Cost & Compliance Audit</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        To protect operating margins against surprise expenses, mandatory municipal renewals, pest control contracts, and maintenance reserves are fully factored in.
+                    </p>
+                    <div class="chart-container mt-2">
+                        <canvas id="hiddenCostsChart"></canvas>
+                    </div>
+                </div>
+                <ul class="text-xs text-slate-300 space-y-2 mt-2 pt-2 border-t border-slate-800">
+                    <li class="flex justify-between">
+                        <span class="text-slate-400">Baladiya License & Health Cards:</span>
+                        <span class="font-mono">~QAR 1,250 / yr</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span class="text-slate-400">Pest Control & Grease Trap:</span>
+                        <span class="font-mono">~QAR 3,600 / yr</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span class="text-slate-400">Maintenance Reserve:</span>
+                        <span class="font-mono">~QAR 4,800 / yr</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Scenario Simulator -->
+        <section class="glass-card p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#080B12] via-[#131A29] to-[#080B12] border border-[#00D2FF]/30">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="px-3 py-1 bg-[#00D2FF]/10 text-[#00D2FF] border border-[#00D2FF]/30 rounded-full text-xs font-semibold uppercase tracking-wider">Interactive Decision Tool</span>
+                <h2 class="text-2xl font-bold text-white mt-3">Live Daily Sales & Profit Simulator</h2>
+                <p class="text-xs text-slate-400 mt-1">Adjust the slider below to simulate daily combo sales and instantly calculate daily, monthly, and annual net cash flows.</p>
+
+                <!-- Slider Control -->
+                <div class="mt-8 bg-[#080B12]/80 p-6 rounded-xl border border-slate-700">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="comboSlider" class="text-sm font-medium text-slate-300">Daily Combos Sold:</label>
+                        <span id="sliderValue" class="text-2xl font-extrabold text-[#00D2FF] font-mono">40 Combos / Day</span>
+                    </div>
+                    <input id="comboSlider" type="range" min="10" max="150" value="40" step="5" class="w-full h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#00D2FF]">
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-2 font-mono">
+                        <span>10 (Below Break-Even)</span>
+                        <span>14 (Break-Even)</span>
+                        <span>40 (Year 1 Goal)</span>
+                        <span>75 (Year 3 Goal)</span>
+                        <span>150 (Peak Match-Day)</span>
+                    </div>
+                </div>
+
+                <!-- Simulation Output Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-[#080B12]/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400 uppercase font-medium block">Daily Net Operating Income</span>
+                        <span id="simDailyProfit" class="text-xl font-bold text-[#10B981] mt-1 block">QAR 758.00</span>
+                    </div>
+                    <div class="bg-[#080B12]/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400 uppercase font-medium block">Monthly Net Profit</span>
+                        <span id="simMonthlyProfit" class="text-xl font-bold text-[#10B981] mt-1 block">QAR 22,740</span>
+                    </div>
+                    <div class="bg-[#080B12]/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400 uppercase font-medium block">Annualized Net Income</span>
+                        <span id="simAnnualProfit" class="text-xl font-bold text-[#FF8800] mt-1 block">QAR 270,880</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center text-xs text-slate-400">
+        <p>Smash Bros Burgers Financial Feasibility Model • Built for Qatar Sports Club (QSC) Operations</p>
+        <p class="mt-1">All projections assume 300 operational days/year, flat rent structure (QAR 10,000 + QAR 2,300 loan), and realistic raw material price buffers.</p>
+    </footer>
+
+    <!-- JavaScript Charts & Logic -->
+    <script>
+        // Common Label Wrapping Logic for Chart.js (>16 chars)
+        function wrapLabel(label) {
+            if (typeof label !== 'string') return label;
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        // Shared Tooltip Configuration for Multi-line Labels
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // 1. Unit Economics Doughnut Chart
+        const rawUnitLabels = ['Beef & Ingredients Cost', 'Packaging & POS Card Fee', 'Net Contribution Margin'];
+        const unitLabels = rawUnitLabels.map(wrapLabel);
+
+        const ctxUnit = document.getElementById('unitEconomicsChart').getContext('2d');
+        new Chart(ctxUnit, {
+            type: 'doughnut',
+            data: {
+                labels: unitLabels,
+                datasets: [{
+                    data: [15.00, 0.80, 29.20],
+                    backgroundColor: ['#FF3333', '#FF8800', '#10B981'],
+                    borderWidth: 2,
+                    borderColor: '#131A29'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#94A3B8', font: { size: 11 } }
+                    },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+        // 2. Initial Capital Setup Bar Chart
+        const rawCapitalLabels = ['Existing Tenant Kiosk Buyout', 'New Equipment & Table Chillers'];
+        const capitalLabels = rawCapitalLabels.map(wrapLabel);
+
+        const ctxCapital = document.getElementById('capitalSetupChart').getContext('2d');
+        new Chart(ctxCapital, {
+            type: 'bar',
+            data: {
+                labels: capitalLabels,
+                datasets: [{
+                    label: 'Outlay (QAR)',
+                    data: [10500, 6000],
+                    backgroundColor: ['#FF8800', '#00D2FF'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipConfig
+                },
+                scales: {
+                    x: { ticks: { color: '#94A3B8' }, grid: { display: false } },
+                    y: { ticks: { color: '#94A3B8' }, grid: { color: '#1E293B' } }
+                }
+            }
+        });
+
+        // 3. Multi-Year Financial Forecast Chart
+        const ctxMultiYear = document.getElementById('multiYearChart').getContext('2d');
+        new Chart(ctxMultiYear, {
+            type: 'bar',
+            data: {
+                labels: ['Year 1 (40/Day)', 'Year 2 (60/Day)', 'Year 3 (75/Day)'],
+                datasets: [
+                    {
+                        type: 'line',
+                        label: 'Net Operating Profit (QAR)',
+                        data: [270880, 467512, 603970],
+                        borderColor: '#10B981',
+                        backgroundColor: '#10B981',
+                        borderWidth: 3,
+                        pointRadius: 6,
+                        tension: 0.2
+                    },
+                    {
+                        type: 'bar',
+                        label: 'Gross Annual Revenue (QAR)',
+                        data: [648000, 972000, 1215000],
+                        backgroundColor: 'rgba(255, 136, 0, 0.75)',
+                        borderRadius: 6
+                    },
+                    {
+                        type: 'bar',
+                        label: 'Total Variable Costs (QAR)',
+                        data: [227520, 354888, 461430],
+                        backgroundColor: 'rgba(255, 51, 51, 0.65)',
+                        borderRadius: 6
+                    },
+                    {
+                        type: 'bar',
+                        label: 'Fixed Overhead & Compliance (QAR)',
+                        data: [149600, 149600, 149600],
+                        backgroundColor: 'rgba(100, 116, 139, 0.65)',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { color: '#94A3B8', font: { size: 11 } }
+                    },
+                    tooltip: tooltipConfig
+                },
+                scales: {
+                    x: { ticks: { color: '#94A3B8' }, grid: { display: false } },
+                    y: { ticks: { color: '#94A3B8' }, grid: { color: '#1E293B' } }
+                }
+            }
+        });
+
+        // 4. QSC Cluster Volume Benchmarks Horizontal Bar Chart
+        const rawQscLabels = ['Tier 1 Anchors (Burger King)', 'Tier 2 Mid-Volume (Exit 55)', 'Tier 3 Niche Smash (Rare Burger)', 'Smash Bros Target (Year 3)', 'Smash Bros Target (Year 1)'];
+        const qscLabels = rawQscLabels.map(wrapLabel);
+
+        const ctxQsc = document.getElementById('qscClusterChart').getContext('2d');
+        new Chart(ctxQsc, {
+            type: 'bar',
+            data: {
+                labels: qscLabels,
+                datasets: [{
+                    label: 'Estimated Daily Meals Sold',
+                    data: [648, 511, 317, 75, 40],
+                    backgroundColor: ['#64748B', '#64748B', '#64748B', '#FF8800', '#10B981'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipConfig
+                },
+                scales: {
+                    x: { ticks: { color: '#94A3B8' }, grid: { color: '#1E293B' } },
+                    y: { ticks: { color: '#94A3B8' }, grid: { display: false } }
+                }
+            }
+        });
+
+        // 5. Hidden Operational Cost Breakdown Chart
+        const rawHiddenLabels = ['Baladiya & Health Cards', 'Pest Control Contract', 'Grease Trap Cleaning', 'Maintenance Reserve', 'Merchant POS Fees'];
+        const hiddenLabels = rawHiddenLabels.map(wrapLabel);
+
+        const ctxHidden = document.getElementById('hiddenCostsChart').getContext('2d');
+        new Chart(ctxHidden, {
+            type: 'doughnut',
+            data: {
+                labels: hiddenLabels,
+                datasets: [{
+                    data: [1250, 2400, 1200, 4800, 11520],
+                    backgroundColor: ['#00D2FF', '#FF8800', '#FF3333', '#10B981', '#6366F1'],
+                    borderWidth: 2,
+                    borderColor: '#131A29'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#94A3B8', font: { size: 10 } }
+                    },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+        // 6. Interactive Simulator Logic
+        const comboSlider = document.getElementById('comboSlider');
+        const sliderValue = document.getElementById('sliderValue');
+        const simDailyProfit = document.getElementById('simDailyProfit');
+        const simMonthlyProfit = document.getElementById('simMonthlyProfit');
+        const simAnnualProfit = document.getElementById('simAnnualProfit');
+
+        const FIXED_MONTHLY = 12300; // QAR
+        const FIXED_DAILY = FIXED_MONTHLY / 30; // QAR 410/day
+        const NET_MARGIN_PER_COMBO = 29.20; // QAR
+
+        function updateSimulation() {
+            const combos = parseInt(comboSlider.value, 10);
+            sliderValue.textContent = `${combos} Combos / Day`;
+
+            const dailyMargin = combos * NET_MARGIN_PER_COMBO;
+            const netDaily = dailyMargin - FIXED_DAILY;
+            const netMonthly = netDaily * 30;
+            const netAnnual = netDaily * 300; // Based on 300 operating days
+
+            simDailyProfit.textContent = `QAR ${netDaily.toFixed(2)}`;
+            simMonthlyProfit.textContent = `QAR ${Math.round(netMonthly).toLocaleString()}`;
+            simAnnualProfit.textContent = `QAR ${Math.round(netAnnual).toLocaleString()}`;
+
+            if (netDaily < 0) {
+                simDailyProfit.className = 'text-xl font-bold text-[#FF3333] mt-1 block';
+                simMonthlyProfit.className = 'text-xl font-bold text-[#FF3333] mt-1 block';
+                simAnnualProfit.className = 'text-xl font-bold text-[#FF3333] mt-1 block';
+            } else {
+                simDailyProfit.className = 'text-xl font-bold text-[#10B981] mt-1 block';
+                simMonthlyProfit.className = 'text-xl font-bold text-[#10B981] mt-1 block';
+                simAnnualProfit.className = 'text-xl font-bold text-[#FF8800] mt-1 block';
+            }
+        }
+
+        comboSlider.addEventListener('input', updateSimulation);
+        updateSimulation(); // Initial calculation
+    </script>
+</body>
+</html>
+

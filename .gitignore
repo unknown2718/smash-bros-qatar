@@ -1,0 +1,20 @@
+# Local Python environments & caches (rebuild with: pip install -r POS/requirements.txt)
+**/.venv/
+**/.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Node / Vercel secrets (managed in Vercel dashboard; pull via: vercel env pull)
+**/node_modules/
+**/.vercel/
+**/.env
+**/.env.*
+
+# Google Drive desktop shortcut files
+*.gsheet
+*.gdoc
+
+# Files exceeding GitHub's hard 100 MB single-file limit (stored in Google Drive)
+media/Photos-1-001/PXL_20261018_200407549.mp4
+media/Photos-1-001.zip
+Logo/Untitled-11.pdf

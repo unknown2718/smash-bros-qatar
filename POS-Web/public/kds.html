@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smash Bros — Kitchen Display (KDS)</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .kds-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; padding:16px; }
+    .kds-card { background:var(--card); border:2px solid var(--ok); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; }
+    .kds-card.amber { border-color:var(--warn); }
+    .kds-card.red { border-color:var(--danger); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SB</div>
+      <div>
+        <div class="brand-title">KITCHEN DISPLAY SYSTEM (KDS)</div>
+        <div class="brand-sub" id="kdsCount">Live Tickets</div>
+      </div>
+    </div>
+    <a class="btn" href="/">Back to POS</a>
+  </header>
+
+  <div class="kds-grid" id="kdsGrid"></div>
+
+  <script>
+    async function loadKds() {
+      const res = await fetch("/api/kds/orders");
+      const data = await res.json();
+      const now = Date.now();
+      document.getElementById("kdsCount").textContent = `${data.orders.length} active ticket(s)`;
+      document.getElementById("kdsGrid").innerHTML = data.orders.map((o) => {
+        const mins = Math.max(0, Math.floor((now - new Date(o.created_at + "+03:00").getTime()) / 60000));
+        const cls = mins >= 5 ? "red" : mins >= 3 ? "amber" : "";
+        const itemsHtml = o.items.map((it) => {
+          const mods = (it.modifiers || []).map((m) => `<div style="color:#fbbf24;font-size:13px;padding-left:14px;">*** ${m.name} ***</div>`).join("");
+          return `<div style="margin:6px 0;font-size:16px;font-weight:800;">${it.qty}x ${it.name_en}${mods}</div>`;
+        }).join("");
+        return `
+          <div class="kds-card ${cls}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px;">
+                <span style="font-size:22px;font-weight:900;">#${o.order_number}</span>
+                <span class="badge badge-warn">${o.channel.toUpperCase()} • ${mins}m</span>
+              </div>
+              ${itemsHtml}
+              ${o.customer_note ? `<div style="color:#f87171;font-weight:700;margin-top:6px;">NOTE: ${o.customer_note}</div>` : ""}
+            </div>
+            <button class="btn btn-ok" style="width:100%;margin-top:12px;" onclick="bump(${o.id})">DONE / BUMP</button>
+          </div>`;
+      }).join("");
+    }
+    window.bump = async (id) => {
+      await fetch(`/api/kds/orders/${id}/status`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kds_status: "bumped" }),
+      });
+      loadKds();
+    };
+    loadKds();
+    setInterval(loadKds, 4000);
+  </script>
+</body>
+</html>

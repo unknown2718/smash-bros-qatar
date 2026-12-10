@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smash Bros Restaurant — Mobile & Delivery Menu (9:16)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Cairo:wght@600;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #14171A;
+      color: #F8FAFC;
+      font-family: 'Montserrat', sans-serif;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 12% 10%, rgba(22, 207, 242, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(133, 139, 141, 0.15) 0%, transparent 45%),
+        linear-gradient(180deg, #181C21 0%, #101215 100%);
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 4px, transparent 4px, transparent 24px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 45px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 8px solid #24282B;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2D353F;
+      padding-bottom: 22px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .logo-badge {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #16CFF2;
+      box-shadow: 0 0 25px rgba(22, 207, 242, 0.45), inset 0 0 15px rgba(22, 207, 242, 0.3);
+      background: #24282B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 46px;
+      color: #16CFF2;
+    }
+
+    .brand-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .brand-text .ar-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #B9BEC0;
+      margin-top: 4px;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .header-pill {
+      display: inline-block;
+      padding: 6px 18px;
+      background: #1C2025;
+      border: 1px solid #16CFF2;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #16CFF2;
+      letter-spacing: 1px;
+    }
+
+    .meal-promo-banner {
+      background: linear-gradient(90deg, #24282B 0%, #1A3845 50%, #24282B 100%);
+      border: 1px solid #16CFF2;
+      border-radius: 8px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 12px 0;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      color: #FFFFFF;
+    }
+
+    .cat-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 1.5px;
+      color: #FFFFFF;
+      border-bottom: 2px solid #2D353F;
+      padding-bottom: 4px;
+      margin: 14px 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .cat-title span {
+      font-family: 'Cairo', sans-serif;
+      font-size: 19px;
+      color: #858B8D;
+    }
+
+    .card {
+      background: rgba(28, 32, 37, 0.75);
+      border-left: 4px solid #2D353F;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      border-right: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .card.hero {
+      border-left: 5px solid #16CFF2;
+      background: linear-gradient(90deg, rgba(22, 207, 242, 0.15) 0%, rgba(28, 32, 37, 0.85) 100%);
+    }
+
+    .card.signature {
+      border-left: 5px solid #B9BEC0;
+      background: linear-gradient(90deg, rgba(185, 190, 192, 0.12) 0%, rgba(28, 32, 37, 0.85) 100%);
+    }
+
+    .card-left {
+      max-width: 720px;
+    }
+
+    .item-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #14171A;
+      letter-spacing: 0.5px;
+    }
+
+    .desc {
+      font-size: 12.5px;
+      color: #B9BEC0;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .price-group {
+      text-align: right;
+    }
+
+    .p-meal {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 1px;
+      color: #16CFF2;
+      line-height: 1;
+    }
+
+    .p-meal small { font-size: 16px; color: #858B8D; }
+    .p-sand { font-size: 11.5px; font-weight: 700; color: #858B8D; margin-top: 2px; }
+
+    .p-single {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: 1px;
+      color: #16CFF2;
+    }
+
+    footer {
+      border-top: 2px solid #2D353F;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #B9BEC0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand-group">
+        <img src="../packaging/SmashBros_Official_Horizontal_Logo_Master.png" alt="Smash Bros Restaurant" style="height: 105px; max-width: 580px; object-fit: contain;">
+      </div>
+      <div class="header-right">
+        <div style="font-family: 'Cairo', sans-serif; font-size: 18px; color: #FFFFFF; font-weight: 700;">نادي قطر الرياضي — بوابة 4</div>
+        <div class="header-pill">QSC GATE 4 • DAFNA</div>
+      </div>
+    </header>
+
+    <div class="meal-promo-banner">
+      <div>★ ALL BURGERS AVAILABLE AS A MEAL (+CRINKLE FRIES & DRINK) ★</div>
+      <div style="font-size: 12px; color: #16CFF2;">100% FRESH CHILLED BEEF</div>
+    </div>
+
+    <!-- BURGERS -->
+    <div>
+      <div class="cat-title">SMASH BURGERS <span>برجر سماش</span></div>
+
+      <div class="card">
+        <div class="card-left">
+          <div class="item-title">CLASSIC SINGLE SMASH <span class="badge" style="background:#B9BEC0;">75G PATTY</span></div>
+          <div class="desc">Fresh 75g beef, American cheese, signature smash sauce, cucumber relish, grilled onion, soft potato bun.</div>
+        </div>
+        <div class="price-group">
+          <div class="p-meal">32 <small>QAR</small></div>
+          <div class="p-sand">Sandwich: 22 QAR</div>
+        </div>
+      </div>
+
+      <div class="card hero">
+        <div class="card-left">
+          <div class="item-title">CLASSIC DOUBLE SMASH <span class="badge" style="background:#16CFF2;">HERO • 150G</span></div>
+          <div class="desc">Twin 75g lacy-crust patties, double American cheese, house smash sauce, diced pickles, caramelized grill onion.</div>
+        </div>
+        <div class="price-group">
+          <div class="p-meal">38 <small>QAR</small></div>
+          <div class="p-sand">Sandwich: 28 QAR</div>
+        </div>
+      </div>
+
+      <div class="card signature">
+        <div class="card-left">
+          <div class="item-title">TRUFFLE MUSHROOM SMASH <span class="badge" style="background:#858B8D; color:#FFF;">CHEF GOURMET</span></div>
+          <div class="desc">Twin smashed beef, rich chestnut mushroom Duxelles, sautéed mushrooms, melting Kaşar cheese, Truffle Mayo.</div>
+        </div>
+        <div class="price-group">
+          <div class="p-meal">46 <small>QAR</small></div>
+          <div class="p-sand">Sandwich: 36 QAR</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-left">
+          <div class="item-title">SMOKY CHEDDAR & ONION <span class="badge" style="background:#B9BEC0;">LOADED</span></div>
+          <div class="desc">Twin smashed beef, velvety warm house cheddar sauce, caramelized onions, double cheddar, crunchy fried onions.</div>
+        </div>
+        <div class="price-group">
+          <div class="p-meal">42 <small>QAR</small></div>
+          <div class="p-sand">Sandwich: 32 QAR</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-left">
+          <div class="item-title">PRIME CRISPY CHICKEN <span class="badge" style="background:#B9BEC0;">CRISPY</span></div>
+          <div class="desc">Buttermilk-brined chicken thigh, panko crunch, Korean Gochujang glaze & mayo, pickled purple cabbage slaw.</div>
+        </div>
+        <div class="price-group">
+          <div class="p-meal">40 <small>QAR</small></div>
+          <div class="p-sand">Sandwich: 30 QAR</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDES & SHAKES (2 COLUMNS) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px;">
+      <!-- SIDES -->
+      <div>
+        <div class="cat-title">SIDES <span>المقبلات</span></div>
+        <div class="card" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">CRINKLE FRIES (180G)</b><div class="desc">Seasoned with house salt.</div></div>
+          <div class="p-single">10 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+        <div class="card hero" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">DIRTY LOADED FRIES</b><div class="desc">Cheddar sauce, beef, jalapenos.</div></div>
+          <div class="p-single">24 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+        <div class="card signature" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">MAC & CHEESE BALLS</b><div class="desc">4 panko cheddar bites + dip.</div></div>
+          <div class="p-single">18 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+        <div class="card" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">ONION RINGS (8 PCS)</b><div class="desc">Soda batter & panko crunch.</div></div>
+          <div class="p-single">14 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+      </div>
+
+      <!-- SHAKES & DRINKS -->
+      <div>
+        <div class="cat-title">SHAKES & DRINKS <span>المشروبات</span></div>
+        <div class="card hero" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">BANANA BROWNIE SHAKE</b><div class="desc">Fresh banana + baked brownie.</div></div>
+          <div class="p-single">22 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+        <div class="card" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">REAL STRAWBERRY SHAKE</b><div class="desc">Whole fruit + strawberry swirl.</div></div>
+          <div class="p-single">20 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+        <div class="card" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">CHOCOLATE MILKSHAKE</b><div class="desc">Chocolate drizzle & rich cream.</div></div>
+          <div class="p-single">18 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+        <div class="card signature" style="padding: 10px 14px;">
+          <div><b style="font-size:16px; font-family:'Bebas Neue', sans-serif; letter-spacing:0.8px;">CITRUS CRAFT LEMONADE</b><div class="desc">Fresh squeezed citrus over ice.</div></div>
+          <div class="p-single">12 <small style="font-size:14px; color:#858B8D;">QAR</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP Banner -->
+    <div style="background: #1C2025; border: 2px dashed #16CFF2; border-radius: 8px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <div style="font-family:'Bebas Neue', sans-serif; font-size:24px; color:#16CFF2; letter-spacing:1px;">★ THE ULTIMATE TRUFFLE VIP COMBO ★</div>
+        <div style="font-size:12.5px; color:#B9BEC0;">Truffle Mushroom Smash + Crispy Mac & Cheese Balls + Signature Shake</div>
+      </div>
+      <div style="font-family:'Bebas Neue', sans-serif; font-size:38px; color:#FFFFFF; letter-spacing:1px;">65 <span style="font-size:18px; color:#16CFF2;">QAR</span></div>
+    </div>
+
+    <footer>
+      <div>🚗 Curbside Car Service Available</div>
+      <div>⚡ Smashed Fresh to Order</div>
+      <div>🛵 Talabat & Snoonu</div>
+    </footer>
+  </div>
+
+</body>
+</html>

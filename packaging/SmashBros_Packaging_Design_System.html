@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smash Bros Restaurant — Brand Identity & Packaging Guidelines</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800;900&family=Cairo:wght@700;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #131415;
+      color: #F6F5F2;
+      font-family: 'Montserrat', sans-serif;
+      padding: 40px;
+    }
+
+    header {
+      border-bottom: 3px solid #A84A28;
+      padding-bottom: 25px;
+      margin-bottom: 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      color: #CBCFCA;
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+
+    .brand-title h1 span { color: #A84A28; }
+    .ar-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 24px;
+      color: #CBCFCA;
+      margin-top: 4px;
+      font-weight: 800;
+    }
+
+    /* PALETTE DISPLAY */
+    .palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 35px;
+      background: #1C2025;
+      border: 1px solid #2D353F;
+      padding: 18px 24px;
+      border-radius: 10px;
+      align-items: center;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .color-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #1A1C1E;
+      border: 1px solid #2D353F;
+      border-radius: 12px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .card-header {
+      border-bottom: 2px solid #A84A28;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: #CBCFCA;
+      letter-spacing: 1.5px;
+    }
+
+    .item-num {
+      background: #A84A28;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .mockup-frame {
+      background: #101214;
+      border: 1px solid #2A3038;
+      border-radius: 8px;
+      height: 220px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ITEM 1: KRAFT BAG */
+    .bag-preview {
+      width: 140px;
+      height: 170px;
+      background: #C49A6C;
+      border: 2px solid #9C7449;
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 25px rgba(0,0,0,0.25);
+    }
+
+    .bag-handle {
+      position: absolute;
+      top: -24px;
+      width: 60px;
+      height: 35px;
+      border: 5px solid #735432;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* ITEM 2: BURGER CLAMSHELL */
+    .box-preview {
+      width: 160px;
+      height: 140px;
+      background: #18191B;
+      border: 4px solid #A84A28;
+      border-radius: 10px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    }
+
+    .box-rivet {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #CBCFCA;
+      border-radius: 50%;
+    }
+
+    /* ITEM 3: WRAP PATTERN */
+    .wrap-preview {
+      width: 100%;
+      height: 100%;
+      background: #F6F5F2;
+      background-image: 
+        radial-gradient(circle, #A84A28 15%, transparent 16%),
+        radial-gradient(circle, #3B6D81 15%, transparent 16%);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wrap-badge {
+      background: #F6F5F2;
+      border: 3px solid #131415;
+      padding: 10px 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* ITEM 5: FRY SCOOP & DRINK */
+    .scoop-preview {
+      width: 85px;
+      height: 120px;
+      background: #C49A6C;
+      border-radius: 4px 4px 20px 20px;
+      border: 2px solid #9C7449;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cup-preview {
+      width: 75px;
+      height: 130px;
+      background: #18191B;
+      border-radius: 4px 4px 15px 15px;
+      border-top: 6px solid #F6F5F2;
+      border-bottom: 2px solid #3B6D81;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .spec-table {
+      width: 100%;
+      font-size: 13px;
+      border-collapse: collapse;
+      margin-top: auto;
+    }
+
+    .spec-table tr td {
+      padding: 6px 0;
+      border-bottom: 1px solid #2A3038;
+    }
+
+    .spec-table tr td:first-child {
+      color: #CBCFCA;
+      font-weight: 600;
+    }
+
+    .spec-table tr td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: #A84A28;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display:flex; align-items:center; gap:25px;">
+      <img src="SmashBros_Official_Horizontal_Logo_Master.png" alt="Smash Bros Restaurant" style="height:75px; object-fit:contain;">
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:12px; color:#CBCFCA;">MATERIALITY SPEC</div>
+      <div style="font-size:16px; font-weight:800; color:#A84A28;">ANTHRACITE SHINKO & RUSTED MILD STEEL</div>
+    </div>
+  </header>
+
+  <!-- OFFICIAL COLOR SYSTEM -->
+  <div class="palette-bar">
+    <div class="swatch">
+      <div class="color-box" style="background:#A84A28;"></div>
+      <div>
+        <div style="color:#FFF;">CORTEN RUST</div>
+        <div style="font-size:11px; color:#CBCFCA;">#A84A28</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color-box" style="background:#3B6D81;"></div>
+      <div>
+        <div style="color:#FFF;">SLATE CYAN</div>
+        <div style="font-size:11px; color:#CBCFCA;">#3B6D81</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color-box" style="background:#131415;"></div>
+      <div>
+        <div style="color:#FFF;">DEEP CHARCOAL</div>
+        <div style="font-size:11px; color:#CBCFCA;">#131415</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color-box" style="background:#CBCFCA;"></div>
+      <div>
+        <div style="color:#FFF;">RAW STEEL</div>
+        <div style="font-size:11px; color:#CBCFCA;">#CBCFCA</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color-box" style="background:#F6F5F2; border-color:#999;"></div>
+      <div>
+        <div style="color:#FFF;">CRISP WHITE</div>
+        <div style="font-size:11px; color:#CBCFCA;">#F6F5F2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- ITEM 1 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">1. NATURAL KRAFT CARRIER BAG</div>
+        <div class="item-num">BAG #1</div>
+      </div>
+      <div class="mockup-frame">
+        <div class="bag-preview">
+          <div class="bag-handle"></div>
+          <img src="SmashBros_Official_Emblem_Master.png" style="width: 65px; height: 65px; object-fit: contain; margin-top: 10px;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:12px; color:#131415; margin-top:6px; font-weight:700;">SMASH BROS</div>
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><td>Material</td><td>130 GSM Ribbed Kraft Paper</td></tr>
+        <tr><td>Ink Colors</td><td>Deep Charcoal (#131415)</td></tr>
+        <tr><td>Handles</td><td>Twisted Brown Paper / Dark Braided</td></tr>
+        <tr><td>Unit Cost</td><td>QAR 0.85</td></tr>
+      </table>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">2. CHARCOAL & CORTEN BURGER BOX</div>
+        <div class="item-num">CLAMSHELL #2</div>
+      </div>
+      <div class="mockup-frame">
+        <div class="box-preview">
+          <div class="box-rivet" style="top:6px; left:6px;"></div>
+          <div class="box-rivet" style="top:6px; right:6px;"></div>
+          <div class="box-rivet" style="bottom:6px; left:6px;"></div>
+          <div class="box-rivet" style="bottom:6px; right:6px;"></div>
+          <img src="SmashBros_Official_Emblem_Master.png" style="width: 80px; height: 80px; object-fit: contain;">
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><td>Material</td><td>320 GSM Matte Charcoal Board</td></tr>
+        <tr><td>Top Lid Frame</td><td>Corten Rust (#A84A28) + 8 Rivets</td></tr>
+        <tr><td>Center Badge</td><td>Raw Steel (#CBCFCA) Medallion</td></tr>
+        <tr><td>Unit Cost</td><td>QAR 0.58</td></tr>
+      </table>
+    </div>
+
+    <!-- ITEM 3 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">3. ALTERNATING GREASEPROOF WRAP</div>
+        <div class="item-num">WRAP #3</div>
+      </div>
+      <div class="mockup-frame" style="padding:0;">
+        <img src="SmashBros_Greaseproof_Wrap_Pattern_HighRes.png" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <table class="spec-table">
+        <tr><td>Material</td><td>38 GSM Certified Food Greaseproof</td></tr>
+        <tr><td>Ink Colors</td><td>Corten Rust (#A84A28) & Slate Cyan (#3B6D81)</td></tr>
+        <tr><td>Pattern Grid</td><td>Alternating Master SB Medallions</td></tr>
+        <tr><td>Unit Cost</td><td>QAR 0.16</td></tr>
+      </table>
+    </div>
+
+    <!-- ITEM 4 & 5 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">4 & 5. DRINK CUP, SCOOP & SAUCE LIDS</div>
+        <div class="item-num">SIDES #4 & #5</div>
+      </div>
+      <div class="mockup-frame" style="gap:25px;">
+        <div class="scoop-preview">
+          <img src="SmashBros_Official_Emblem_Master.png" style="width:40px; height:40px; object-fit:contain;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:10px; color:#131415; margin-top:4px;">FRIES</div>
+        </div>
+        <div class="cup-preview">
+          <img src="SmashBros_Official_Emblem_Master.png" style="width:45px; height:45px; object-fit:contain;">
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><td>Fry Scoop</td><td>250 GSM Natural Kraft Cardstock (QAR 0.22)</td></tr>
+        <tr><td>Drink Cup</td><td>16oz Double-Wall Charcoal & Slate Cyan (QAR 0.75)</td></tr>
+        <tr><td>Sauce Lids</td><td>Collectible Rust & Cyan Vinyl Seals (QAR 0.08)</td></tr>
+        <tr><td>Total Suite</td><td>QAR 2.64 / complete combo</td></tr>
+      </table>
+    </div>
+
+    <!-- ITEM 6: ALL-IN-ONE GABLE COMBO BOX (BUILT-IN COMPARTMENTS) -->
+    <div class="card" style="border: 2px solid #16CFF2;">
+      <div class="card-header">
+        <div class="card-title" style="color:#16CFF2;">6. BUILT-IN MULTI-COMPARTMENT GABLE BOX</div>
+        <div class="item-num" style="background:#16CFF2; color:#131415;">ZERO FRY SLEEVE</div>
+      </div>
+      <div class="mockup-frame" style="background:#0D0F11; flex-direction:column; justify-content:center; gap:8px;">
+        <div style="width:180px; height:120px; background:#181A1D; border:2px solid #A84A28; border-radius:6px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <!-- Top Gable Handle -->
+          <div style="position:absolute; top:-22px; width:70px; height:22px; background:#702E17; border:2px solid #A84A28; border-bottom:none; border-radius:6px 6px 0 0; display:flex; align-items:center; justify-content:center;">
+            <div style="width:36px; height:8px; background:#0D0F11; border-radius:4px;"></div>
+          </div>
+          <!-- Security Ribbon -->
+          <div style="position:absolute; top:-22px; width:16px; height:30px; background:#16CFF2; border-radius:2px;"></div>
+          <!-- Center Emblem -->
+          <img src="SmashBros_Official_Emblem_Master.png" style="width:50px; height:50px; object-fit:contain; margin-top:5px;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:11px; color:#CBCFCA; letter-spacing:1px; margin-top:4px;">SMASH BROS RESTAURANT</div>
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><td>Material</td><td>350 GSM Folding Boxboard (FBB)</td></tr>
+        <tr><td>Pockets</td><td>Burger Cradle + Fry Hopper + Drink Lock</td></tr>
+        <tr><td>Assembly Time</td><td style="color:#16CFF2;">10.2 Seconds (71% Faster)</td></tr>
+        <tr><td>Combo Packaging Cost</td><td style="color:#2ECC71;">QAR 1.35 (Saves QAR 0.56/meal)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- FULL-WIDTH MULTI-ANGLE SHOWCASE -->
+  <div style="margin-top: 45px; background: #171A1E; border: 1px solid #2B323C; border-radius: 12px; padding: 30px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #A84A28; padding-bottom: 15px; margin-bottom: 25px;">
+      <div>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:32px; color:#CBCFCA; letter-spacing:2px;">ALL-IN-ONE MULTI-COMPARTMENT VISUAL RENDER & BLUEPRINT</h2>
+        <p style="font-size:13px; color:#16CFF2; margin-top:4px;">Split Multi-Angle Commercial Render: Closed Exterior View &amp; Open Interior Compartment Cutaway</p>
+      </div>
+      <div style="background:#2ECC71; color:#121417; font-weight:800; font-size:12px; padding:6px 14px; border-radius:6px;">QAR 20,160 / YEAR SAVINGS</div>
+    </div>
+    
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:25px;">
+      <div>
+        <div style="font-size:14px; font-weight:700; color:#A84A28; margin-bottom:10px;">STUDIO COMMERCIAL PHOTOGRAPH (CLOSED &amp; OPEN CUTAWAY)</div>
+        <img src="SmashBros_Gable_Box_MultiAngle_Render.jpg" alt="Smash Bros Gable Box Render" style="width:100%; border-radius:8px; border:1px solid #2B323C; box-shadow:0 8px 24px rgba(0,0,0,0.6);">
+      </div>
+      <div>
+        <div style="font-size:14px; font-weight:700; color:#16CFF2; margin-bottom:10px;">TECHNICAL BLUEPRINT &amp; TIME-MOTION SPEED STUDY</div>
+        <img src="SmashBros_MultiAngle_Packaging_Showcase.png" alt="Multi-Angle Packaging Blueprint" style="width:100%; border-radius:8px; border:1px solid #2B323C; box-shadow:0 8px 24px rgba(0,0,0,0.6);">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

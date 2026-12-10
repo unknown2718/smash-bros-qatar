@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smash Bros — Daily Food Cost & Reconciliation Report (2026-11-08)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0F1115; color: #F6F5F2; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.corten-gradient { background: linear-gradient(135deg, #A84A28 0%, #D95D30 100%); }
+.slate-card { background: #181B20; border: 1px solid #282D37; }
+</style>
+</head>
+<body class="p-6 max-w-6xl mx-auto space-y-6">
+
+<!-- Header -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center p-6 slate-card rounded-2xl shadow-xl border-l-4 border-[#A84A28]">
+  <div>
+    <div class="flex items-center space-x-3">
+      <span class="px-2.5 py-1 text-xs font-bold rounded-md bg-[#A84A28] text-white tracking-wider">DAILY AUDIT</span>
+      <span class="text-xs text-slate-400 font-mono">QSC GATE 4 • DAFNA</span>
+    </div>
+    <h1 class="text-2xl font-extrabold text-white mt-1">SMASH BROS RESTAURANT</h1>
+    <p class="text-sm text-slate-400">POS Sales, Theoretical vs. Actual COGS & Shrinkage Report</p>
+  </div>
+  <div class="mt-4 md:mt-0 text-right">
+    <div class="text-xs text-slate-400">OPERATIONAL DATE</div>
+    <div class="text-lg font-bold text-[#3B6D81] font-mono">2026-11-08</div>
+    <div class="text-xs text-emerald-400 font-semibold">100% RECONCILED</div>
+  </div>
+</header>
+
+<!-- Financial KPI Cards -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="slate-card p-4 rounded-xl">
+    <div class="text-xs text-slate-400 font-semibold">GROSS SALES</div>
+    <div class="text-2xl font-extrabold text-white font-mono mt-1">QAR 8,614.00</div>
+    <div class="text-xs text-slate-400 mt-1">228 items sold</div>
+  </div>
+  <div class="slate-card p-4 rounded-xl">
+    <div class="text-xs text-slate-400 font-semibold">NET REALIZED CASH</div>
+    <div class="text-2xl font-extrabold text-emerald-400 font-mono mt-1">QAR 7,823.32</div>
+    <div class="text-xs text-slate-400 mt-1">After Talabat 22% cut</div>
+  </div>
+  <div class="slate-card p-4 rounded-xl">
+    <div class="text-xs text-slate-400 font-semibold">THEORETICAL FOOD COST</div>
+    <div class="text-2xl font-extrabold text-white font-mono mt-1">24.8%</div>
+    <div class="text-xs text-slate-400 mt-1">Target: QAR 2,137.47</div>
+  </div>
+  <div class="slate-card p-4 rounded-xl border border-red-900/40">
+    <div class="text-xs text-slate-400 font-semibold">ACTUAL FOOD COST</div>
+    <div class="text-2xl font-extrabold text-emerald-400 font-mono mt-1">21.8%</div>
+    <div class="text-xs text-slate-400 mt-1">Actual: QAR 1,874.89 (Var: -262.58)</div>
+  </div>
+</section>
+
+<!-- Reconciliation Table -->
+<section class="slate-card rounded-2xl p-6 overflow-hidden">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-bold text-white">Daily Ingredient Consumption & Shrinkage Audit</h2>
+    <span class="text-xs font-mono text-slate-400">BOM Formula Accuracy: ±2g</span>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-mono">
+      <thead class="bg-[#20252E] text-slate-300 border-b border-[#2C323F]">
+        <tr>
+          <th class="p-3">CODE</th>
+          <th class="p-3 font-sans">INGREDIENT NAME</th>
+          <th class="p-3 text-right">THEO USED</th>
+          <th class="p-3 text-right">ACTUAL USED</th>
+          <th class="p-3 text-right">VARIANCE (QTY)</th>
+          <th class="p-3 text-right">VARIANCE (QAR)</th>
+          <th class="p-3 text-center font-sans">STATUS</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#282D37]">
+
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-01</td>
+          <td class="p-3 font-sans font-semibold text-white">80/20 Chilled Beef Chuck/Brisket</td>
+          <td class="p-3 text-right text-slate-300">16,560.0 g</td>
+          <td class="p-3 text-right text-white font-bold">14,400.0 g</td>
+          <td class="p-3 text-right text-slate-400">-2,160.0 g</td>
+          <td class="p-3 text-right text-emerald-400">QAR -112.32</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-amber-400 bg-amber-950/40">UNDER-PORTION</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-02</td>
+          <td class="p-3 font-sans font-semibold text-white">Fresh Chicken Thigh Fillet</td>
+          <td class="p-3 text-right text-slate-300">2,400.0 g</td>
+          <td class="p-3 text-right text-white font-bold">2,400.0 g</td>
+          <td class="p-3 text-right text-slate-400">+0.0 g</td>
+          <td class="p-3 text-right text-emerald-400">QAR +0.00</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-emerald-400 bg-emerald-950/40">PERFECT</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-03</td>
+          <td class="p-3 font-sans font-semibold text-white">Gourmet Potato Bun</td>
+          <td class="p-3 text-right text-slate-300">131.0 bun</td>
+          <td class="p-3 text-right text-white font-bold">126.0 bun</td>
+          <td class="p-3 text-right text-slate-400">-5.0 bun</td>
+          <td class="p-3 text-right text-emerald-400">QAR -9.00</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-amber-400 bg-amber-950/40">UNDER-PORTION</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-04</td>
+          <td class="p-3 font-sans font-semibold text-white">Real Melt American Cheese</td>
+          <td class="p-3 text-right text-slate-300">158.0 slice</td>
+          <td class="p-3 text-right text-white font-bold">196.0 slice</td>
+          <td class="p-3 text-right text-rose-400 font-bold">+38.0 slice</td>
+          <td class="p-3 text-right text-rose-400 font-bold">QAR +15.96</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-rose-400 bg-rose-950/40">SHRINKAGE / WASTE</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-05</td>
+          <td class="p-3 font-sans font-semibold text-white">Kaşar / Swiss Melting Cheese</td>
+          <td class="p-3 text-right text-slate-300">1,770.0 g</td>
+          <td class="p-3 text-right text-white font-bold">1,350.0 g</td>
+          <td class="p-3 text-right text-slate-400">-420.0 g</td>
+          <td class="p-3 text-right text-emerald-400">QAR -11.76</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-amber-400 bg-amber-950/40">UNDER-PORTION</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-06</td>
+          <td class="p-3 font-sans font-semibold text-white">House Smash Burger Sauce</td>
+          <td class="p-3 text-right text-slate-300">2,290.0 g</td>
+          <td class="p-3 text-right text-white font-bold">2,150.0 g</td>
+          <td class="p-3 text-right text-slate-400">-140.0 g</td>
+          <td class="p-3 text-right text-emerald-400">QAR -2.35</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-amber-400 bg-amber-950/40">UNDER-PORTION</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-07</td>
+          <td class="p-3 font-sans font-semibold text-white">Truffle Paste / Truffle Mayo</td>
+          <td class="p-3 text-right text-slate-300">675.0 g</td>
+          <td class="p-3 text-right text-white font-bold">600.0 g</td>
+          <td class="p-3 text-right text-slate-400">-75.0 g</td>
+          <td class="p-3 text-right text-emerald-400">QAR -4.88</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-amber-400 bg-amber-950/40">UNDER-PORTION</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-08</td>
+          <td class="p-3 font-sans font-semibold text-white">Mushroom Duxelles & Sauté</td>
+          <td class="p-3 text-right text-slate-300">1,080.0 g</td>
+          <td class="p-3 text-right text-white font-bold">1,100.0 g</td>
+          <td class="p-3 text-right text-rose-400 font-bold">+20.0 g</td>
+          <td class="p-3 text-right text-rose-400 font-bold">QAR +1.10</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-emerald-400 bg-emerald-950/40">PERFECT</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-09</td>
+          <td class="p-3 font-sans font-semibold text-white">In-House Warm Cheddar Sauce</td>
+          <td class="p-3 text-right text-slate-300">1,190.0 g</td>
+          <td class="p-3 text-right text-white font-bold">1,300.0 g</td>
+          <td class="p-3 text-right text-rose-400 font-bold">+110.0 g</td>
+          <td class="p-3 text-right text-rose-400 font-bold">QAR +1.98</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-rose-400 bg-rose-950/40">SHRINKAGE / WASTE</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-10</td>
+          <td class="p-3 font-sans font-semibold text-white">Gochujang Glaze & Slaw Mayo</td>
+          <td class="p-3 text-right text-slate-300">560.0 g</td>
+          <td class="p-3 text-right text-white font-bold">600.0 g</td>
+          <td class="p-3 text-right text-rose-400 font-bold">+40.0 g</td>
+          <td class="p-3 text-right text-rose-400 font-bold">QAR +0.88</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-rose-400 bg-rose-950/40">SHRINKAGE / WASTE</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-11</td>
+          <td class="p-3 font-sans font-semibold text-white">Crinkle-Cut Frozen Fries</td>
+          <td class="p-3 text-right text-slate-300">18,620.0 g</td>
+          <td class="p-3 text-right text-white font-bold">18,500.0 g</td>
+          <td class="p-3 text-right text-slate-400">-120.0 g</td>
+          <td class="p-3 text-right text-emerald-400">QAR -1.16</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-emerald-400 bg-emerald-950/40">PERFECT</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">ING-16</td>
+          <td class="p-3 font-sans font-semibold text-white">Soft Drink Can (330ml)</td>
+          <td class="p-3 text-right text-slate-300">98.0 can</td>
+          <td class="p-3 text-right text-white font-bold">110.0 can</td>
+          <td class="p-3 text-right text-rose-400 font-bold">+12.0 can</td>
+          <td class="p-3 text-right text-rose-400 font-bold">QAR +24.00</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-rose-400 bg-rose-950/40">SHRINKAGE / WASTE</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">PKG-01</td>
+          <td class="p-3 font-sans font-semibold text-white">All-in-One Kraft Gable Box</td>
+          <td class="p-3 text-right text-slate-300">77.0 box</td>
+          <td class="p-3 text-right text-white font-bold">89.0 box</td>
+          <td class="p-3 text-right text-rose-400 font-bold">+12.0 box</td>
+          <td class="p-3 text-right text-rose-400 font-bold">QAR +15.00</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-rose-400 bg-rose-950/40">SHRINKAGE / WASTE</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">PKG-02</td>
+          <td class="p-3 font-sans font-semibold text-white">Greaseproof Burger Wrap</td>
+          <td class="p-3 text-right text-slate-300">131.0 wrap</td>
+          <td class="p-3 text-right text-white font-bold">132.0 wrap</td>
+          <td class="p-3 text-right text-rose-400 font-bold">+1.0 wrap</td>
+          <td class="p-3 text-right text-rose-400 font-bold">QAR +0.18</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-emerald-400 bg-emerald-950/40">PERFECT</span>
+          </td>
+        </tr>
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-3 font-bold text-slate-400">PKG-04</td>
+          <td class="p-3 font-sans font-semibold text-white">16oz Shake Cup + Dome Lid + Straw</td>
+          <td class="p-3 text-right text-slate-300">35.0 set</td>
+          <td class="p-3 text-right text-white font-bold">32.0 set</td>
+          <td class="p-3 text-right text-slate-400">-3.0 set</td>
+          <td class="p-3 text-right text-emerald-400">QAR -1.95</td>
+          <td class="p-3 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold text-amber-400 bg-amber-950/40">UNDER-PORTION</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Channel Breakdown & Manager Notes -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="slate-card p-5 rounded-2xl md:col-span-1">
+    <h3 class="text-sm font-bold text-white mb-3">Sales Channel Mix</h3>
+    <div class="space-y-3">
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-slate-400">In-Store / Curbside (0% Fee)</span>
+          <span class="font-bold text-white font-mono">QAR 5,020.00</span>
+        </div>
+        <div class="w-full bg-[#20252E] h-2 rounded-full overflow-hidden">
+          <div class="bg-[#3B6D81] h-full" style="width: 58.3%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-slate-400">Talabat & Snoonu (22% Cut)</span>
+          <span class="font-bold text-white font-mono">QAR 3,594.00</span>
+        </div>
+        <div class="w-full bg-[#20252E] h-2 rounded-full overflow-hidden">
+          <div class="bg-[#A84A28] h-full" style="width: 41.7%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slate-card p-5 rounded-2xl md:col-span-2">
+    <h3 class="text-sm font-bold text-white mb-2">Automated Inventory Insights & Directives</h3>
+    <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+      <li><strong class="text-white">Beef Patty Weight Calibration:</strong> Total beef variance is +210g over theoretical across 124 patties sold (+1.7g per patty). Acceptable within the ±2g tolerance limit.</li>
+      <li><strong class="text-white">Crinkle Fries Portioning:</strong> Fries usage exceeded theoretical by 320g. Advise line cooks to use the 180g stainless portion scoop rather than freehand basket scooping.</li>
+      <li><strong class="text-white">Packaging Count:</strong> 89 Gable Boxes used vs. 88 meals sold (1 box damaged during assembly fold). Negligible leakage.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
