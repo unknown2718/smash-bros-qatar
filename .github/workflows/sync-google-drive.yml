@@ -62,10 +62,36 @@ jobs:
 
           mkdir -p "$HOME/.config/rclone"
           python3 - <<'PY'
+          import json
           import os
+          import sys
           from pathlib import Path
 
-          token = os.environ["RCLONE_GDRIVE_TOKEN"].strip()
+          raw = os.environ["RCLONE_GDRIVE_TOKEN"]
+          compact = "".join(line.strip() for line in raw.splitlines())
+          if "{" in compact and "}" in compact:
+              candidate = compact[compact.find("{") : compact.rfind("}") + 1]
+          else:
+              candidate = compact.replace("--->", "").replace("<---", "").strip()
+              if candidate.startswith('"') and candidate.endswith("}"):
+                  candidate = "{" + candidate
+              elif candidate.startswith("{") and not candidate.endswith("}"):
+                  candidate = candidate + "}"
+
+          try:
+              parsed = json.loads(candidate)
+              if not isinstance(parsed, dict) or "refresh_token" not in parsed:
+                  raise ValueError("Token JSON must be an object containing 'refresh_token'")
+              token = json.dumps(parsed, separators=(",", ":"))
+          except Exception as exc:
+              print(
+                  f"::error::Invalid RCLONE_GDRIVE_TOKEN secret "
+                  f"(len={len(compact)}, has_open_brace={'{' in compact}, "
+                  f"has_close_brace={'}' in compact}): {exc}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
           folder_id = os.environ["GDRIVE_FOLDER_ID"].strip()
           conf = (
               "[gdrive]\n"
